@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11181a"/><stop offset="1" stop-color="#0a0c0a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2822"/><stop offset="1" stop-color="#0d110e"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- overhead gantry -->
+  <rect x="60" y="96" width="680" height="12" rx="6" fill="#10160f" stroke="rgba(43,238,52,0.4)"/>
+  <rect x="70" y="101" width="660" height="3" rx="1.5" fill="#2BEE34" opacity="0.5" filter="url(#g)">
+    <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="84" y="108" width="10" height="292" fill="#0e140f" stroke="rgba(43,238,52,0.25)"/>
+  <rect x="706" y="108" width="10" height="292" fill="#0e140f" stroke="rgba(43,238,52,0.25)"/>
+
+  <!-- three vans -->
+  <g>
+    <!-- van 1 -->
+    <path d="M120 300 h140 a14 14 0 0 1 14 14 v60 h-168 v-60 a14 14 0 0 1 14 -14 Z"
+          fill="url(#body)" stroke="rgba(43,238,52,0.45)" stroke-width="1.5"/>
+    <rect x="126" y="312" width="52" height="30" rx="5" fill="#0a1410" stroke="rgba(43,238,52,0.3)"/>
+    <circle cx="150" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <circle cx="244" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <!-- drop cable -->
+    <path d="M196 108 C196 190 196 240 196 298" stroke="#141b15" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M196 108 C196 190 196 240 196 298" stroke="#2BEE34" stroke-width="2.5" fill="none"
+          stroke-linecap="round" filter="url(#g)" stroke-dasharray="14 52">
+      <animate attributeName="stroke-dashoffset" from="0" to="-66" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="196" cy="300" r="5" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <!-- van 2 -->
+    <path d="M330 288 h150 a14 14 0 0 1 14 14 v72 h-178 v-72 a14 14 0 0 1 14 -14 Z"
+          fill="url(#body)" stroke="rgba(43,238,52,0.45)" stroke-width="1.5"/>
+    <rect x="336" y="300" width="56" height="32" rx="5" fill="#0a1410" stroke="rgba(43,238,52,0.3)"/>
+    <circle cx="362" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <circle cx="462" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <path d="M410 108 C410 180 410 230 410 286" stroke="#141b15" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M410 108 C410 180 410 230 410 286" stroke="#2BEE34" stroke-width="2.5" fill="none"
+          stroke-linecap="round" filter="url(#g)" stroke-dasharray="14 52">
+      <animate attributeName="stroke-dashoffset" from="0" to="-66" dur="1.4s" begin="0.5s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="410" cy="288" r="5" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g>
+    <!-- van 3 -->
+    <path d="M546 302 h132 a14 14 0 0 1 14 14 v58 h-160 v-58 a14 14 0 0 1 14 -14 Z"
+          fill="url(#body)" stroke="rgba(43,238,52,0.45)" stroke-width="1.5"/>
+    <rect x="552" y="314" width="48" height="28" rx="5" fill="#0a1410" stroke="rgba(43,238,52,0.3)"/>
+    <circle cx="576" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <circle cx="656" cy="376" r="17" fill="#050705" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <path d="M612 108 C612 186 612 238 612 300" stroke="#141b15" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M612 108 C612 186 612 238 612 300" stroke="#2BEE34" stroke-width="2.5" fill="none"
+          stroke-linecap="round" filter="url(#g)" stroke-dasharray="14 52">
+      <animate attributeName="stroke-dashoffset" from="0" to="-66" dur="1.4s" begin="0.9s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="612" cy="302" r="5" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <line x1="0" y1="400" x2="800" y2="400" stroke="rgba(43,238,52,0.3)" stroke-width="2"/>
+  <g stroke="rgba(43,238,52,0.16)" stroke-width="3" stroke-dasharray="20 16">
+    <line x1="0" y1="446" x2="800" y2="446">
+      <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="4.4s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>

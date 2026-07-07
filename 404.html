@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Off the Grid | Stackly</title>
+  <meta name="description" content="Page not found — this route is off the Stackly charging grid.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/particles.js" defer></script>
+</head>
+<body class="error-body">
+
+  <main class="error-page">
+    <canvas id="heroCanvas" class="auth-canvas" aria-hidden="true"></canvas>
+
+    <a class="auth-logo" href="index.html">
+      <span class="bolt" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+      </span>
+      <span>Stack<span class="accent">ly</span></span>
+    </a>
+
+    <p class="error-chip"><span class="chip-dot" aria-hidden="true"></span> ERR_ROUTE_NOT_FOUND // 404</p>
+
+    <div class="error-code" data-text="404" aria-hidden="true">404</div>
+
+    <h1>You&rsquo;re off the grid</h1>
+    <p class="error-msg">The page you were charging toward has been unplugged, relocated,
+      or never existed. Let&rsquo;s reconnect you.</p>
+
+    <!-- Broken charging cable -->
+    <svg class="error-cable" viewBox="0 0 560 120" aria-hidden="true">
+      <defs>
+        <filter id="errGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- left cable + plug -->
+      <path d="M0 64 C70 64 120 88 180 82 C210 79 226 72 236 66"
+            fill="none" stroke="#1c241d" stroke-width="8" stroke-linecap="round"/>
+      <path class="cable-pulse" d="M0 64 C70 64 120 88 180 82 C210 79 226 72 236 66"
+            fill="none" stroke="#2BEE34" stroke-width="3" stroke-linecap="round"
+            filter="url(#errGlow)"/>
+      <rect x="232" y="52" width="30" height="24" rx="6"
+            fill="#10150f" stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+      <rect x="260" y="58" width="8" height="4" rx="2" fill="#2BEE34" opacity="0.8"/>
+      <rect x="260" y="66" width="8" height="4" rx="2" fill="#2BEE34" opacity="0.8"/>
+
+      <!-- gap sparks -->
+      <circle class="spark" cx="286" cy="60" r="3" fill="#c9ffcd" filter="url(#errGlow)"/>
+      <circle class="spark s2" cx="298" cy="70" r="2.4" fill="#2BEE34" filter="url(#errGlow)"/>
+      <circle class="spark s3" cx="292" cy="52" r="2" fill="#2BEE34" filter="url(#errGlow)"/>
+
+      <!-- right socket + cable -->
+      <rect x="314" y="50" width="26" height="28" rx="6"
+            fill="#10150f" stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+      <circle cx="327" cy="60" r="2.6" fill="none" stroke="#2BEE34" opacity="0.7"/>
+      <circle cx="327" cy="70" r="2.6" fill="none" stroke="#2BEE34" opacity="0.7"/>
+      <path d="M340 64 C400 58 440 84 560 74"
+            fill="none" stroke="#1c241d" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+
+    <div class="error-actions">
+      <a href="index.html" class="btn btn-accent">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+        Back to Home
+      </a>
+      <a href="contact.html" class="btn btn-ghost">Contact Support</a>
+    </div>
+  </main>
+
+</body>
+</html>

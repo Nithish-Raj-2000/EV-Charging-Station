@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131a10"/><stop offset="1" stop-color="#0a0c09"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2820"/><stop offset="1" stop-color="#0d110e"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- sun -->
+  <circle cx="640" cy="96" r="34" fill="none" stroke="#c9ffcd" stroke-width="2" opacity="0.5"/>
+  <circle cx="640" cy="96" r="20" fill="#c9ffcd" opacity="0.22">
+    <animate attributeName="opacity" values="0.22;0.42;0.22" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <g stroke="#c9ffcd" stroke-width="2" opacity="0.35" stroke-linecap="round">
+    <line x1="640" y1="42" x2="640" y2="28"/><line x1="640" y1="164" x2="640" y2="150"/>
+    <line x1="586" y1="96" x2="572" y2="96"/><line x1="708" y1="96" x2="694" y2="96"/>
+    <line x1="602" y1="58" x2="592" y2="48"/><line x1="688" y1="144" x2="678" y2="134"/>
+  </g>
+
+  <!-- tilted solar canopy -->
+  <g>
+    <path d="M120 220 L520 140 L560 190 L160 270 Z" fill="#0d1a12" stroke="rgba(43,238,52,0.5)"/>
+    <g stroke="rgba(43,238,52,0.35)" stroke-width="2">
+      <line x1="220" y1="200" x2="260" y2="250"/><line x1="320" y1="180" x2="360" y2="230"/>
+      <line x1="420" y1="160" x2="460" y2="210"/>
+      <line x1="170" y1="245" x2="530" y2="173"/>
+    </g>
+    <rect x="230" y="262" width="12" height="140" fill="#0e140f" stroke="rgba(43,238,52,0.3)"/>
+    <rect x="440" y="220" width="12" height="182" fill="#0e140f" stroke="rgba(43,238,52,0.3)"/>
+  </g>
+
+  <!-- energy dots: panel to charger -->
+  <path id="flow" d="M340 250 C340 300 480 300 520 330" fill="none" stroke="rgba(43,238,52,0.18)"
+        stroke-width="2" stroke-dasharray="4 10"/>
+  <circle r="4" fill="#2BEE34" filter="url(#g)">
+    <animateMotion dur="2.6s" repeatCount="indefinite"
+                   path="M340 250 C340 300 480 300 520 330"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3" fill="#c9ffcd" filter="url(#g)">
+    <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"
+                   path="M340 250 C340 300 480 300 520 330"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- charger -->
+  <g>
+    <rect x="510" y="322" width="86" height="80" rx="12" fill="url(#body)"
+          stroke="rgba(43,238,52,0.55)" stroke-width="2"/>
+    <rect x="524" y="336" width="58" height="34" rx="6" fill="#06140a" stroke="rgba(43,238,52,0.45)"/>
+    <path d="M558 340 L548 356h7l-4 14 13-19h-7l3-11Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <rect x="524" y="378" width="58" height="6" rx="3" fill="#2BEE34" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <line x1="0" y1="402" x2="800" y2="402" stroke="rgba(43,238,52,0.3)" stroke-width="2"/>
+  <g stroke="rgba(43,238,52,0.15)" stroke-width="2" stroke-dasharray="14 18">
+    <line x1="0" y1="446" x2="800" y2="446">
+      <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="5s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>

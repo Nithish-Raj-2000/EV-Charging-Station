@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131b14"/><stop offset="1" stop-color="#0a0d0a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#222b23"/><stop offset="1" stop-color="#0d110e"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- garage wall panels -->
+  <g stroke="rgba(244,246,244,0.05)" stroke-width="2">
+    <line x1="0" y1="120" x2="800" y2="120"/><line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="140" y1="0" x2="140" y2="360"/><line x1="660" y1="0" x2="660" y2="360"/>
+  </g>
+  <line x1="0" y1="400" x2="800" y2="400" stroke="rgba(43,238,52,0.28)" stroke-width="2"/>
+
+  <!-- wallbox -->
+  <g>
+    <rect x="196" y="140" width="118" height="170" rx="18" fill="url(#body)"
+          stroke="rgba(43,238,52,0.55)" stroke-width="2"/>
+    <circle cx="255" cy="205" r="34" fill="none" stroke="rgba(43,238,52,0.25)" stroke-width="6"/>
+    <circle cx="255" cy="205" r="34" fill="none" stroke="#2BEE34" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="150 214" transform="rotate(-90 255 205)"
+            filter="url(#g)">
+      <animate attributeName="stroke-dasharray" values="40 214;170 214;40 214" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M262 188 L246 212h11l-7 22 20-28h-11l3-18Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <rect x="240" y="272" width="30" height="8" rx="4" fill="#2BEE34" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- cable to car -->
+  <path d="M312 268 C400 330 430 356 470 356" fill="none"
+        stroke="#141b15" stroke-width="9" stroke-linecap="round"/>
+  <path d="M312 268 C400 330 430 356 470 356" fill="none"
+        stroke="#2BEE34" stroke-width="3" stroke-linecap="round" filter="url(#g)"
+        stroke-dasharray="18 66">
+    <animate attributeName="stroke-dashoffset" from="0" to="-84" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- car -->
+  <g>
+    <path d="M474 372 C466 366 466 350 476 344 C494 335 518 330 542 327 C564 306 596 293 632 292
+             C670 291 704 299 728 318 C752 325 772 332 779 342 C786 352 786 364 779 372
+             L768 379 L768 384 A30 30 0 0 1 708 384 L586 384 A30 30 0 0 1 526 384 L488 380
+             C480 379 476 376 474 372 Z"
+          fill="url(#body)" stroke="rgba(43,238,52,0.4)" stroke-width="1.5"/>
+    <path d="M542 327 C564 306 596 293 632 292 C670 291 704 299 728 318"
+          fill="none" stroke="#2BEE34" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+    <circle cx="556" cy="384" r="24" fill="#050705" stroke="#0d120e" stroke-width="3"/>
+    <circle cx="556" cy="384" r="13" fill="#0d1410" stroke="rgba(43,238,52,0.5)" stroke-width="2"/>
+    <circle cx="738" cy="384" r="24" fill="#050705" stroke="#0d120e" stroke-width="3"/>
+    <circle cx="738" cy="384" r="13" fill="#0d1410" stroke="rgba(43,238,52,0.5)" stroke-width="2"/>
+    <circle cx="478" cy="356" r="5" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- moonlight window -->
+  <rect x="560" y="72" width="150" height="96" rx="10" fill="#0a1410" stroke="rgba(43,238,52,0.2)"/>
+  <circle cx="672" cy="104" r="16" fill="#c9ffcd" opacity="0.25"/>
+</svg>

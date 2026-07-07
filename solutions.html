@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solutions — Stackly EV Chargers for Home, Business &amp; Highway</title>
+  <meta name="description" content="Compare Stackly's EV charging lineup: Home S1 wallbox, Pro DC90 for fleets and workplaces, and the Ultra 350 highway fast charger.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="header-slot"></div>
+
+  <main id="main">
+
+    <!-- ==================== Page hero ==================== -->
+    <section class="page-hero">
+      <img class="page-hero-art" src="assets/img/hero-stations.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Solutions</span>
+        </nav>
+        <h1>The fast lane starts here</h1>
+        <p class="lede">One platform, three form factors — from a driveway wallbox to a 350 kW
+          highway plaza. Pick your segment below.</p>
+      </div>
+    </section>
+
+    <!-- ==================== Segments (tabs) ==================== -->
+    <section class="section" data-tabs>
+      <div class="container">
+        <div class="tabs-list" role="tablist" aria-label="Charging segments">
+          <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" type="button">Home</button>
+          <button class="tab-btn" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1" type="button">Business</button>
+          <button class="tab-btn" role="tab" id="tab-highway" aria-controls="panel-highway" aria-selected="false" tabindex="-1" type="button">Highway</button>
+        </div>
+
+        <!-- --- Home --- -->
+        <div class="tab-panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+          <div class="grid grid-2">
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-a"><img class="ph-img" src="assets/img/home-wallbox.svg" alt="Stackly Home S1 wallbox charging a car in a garage"><span class="ph-label">Stackly Home S1</span></div></div>
+              <div class="product-body">
+                <h3>Stackly Home S1</h3>
+                <div class="chip-row">
+                  <span class="chip">Wallbox</span>
+                  <span class="chip">App control</span>
+                  <span class="chip">Solar-ready</span>
+                </div>
+                <p>The set-and-forget wallbox. Charges overnight on cheap tariffs, balances load with
+                  the rest of your home, and pairs with rooftop PV.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Power output</th><td>7.4 / 11 kW AC</td></tr>
+                    <tr><th scope="row">Connector</th><td>Type 2 (tethered)</td></tr>
+                    <tr><th scope="row">Input voltage</th><td>230 V 1-ph / 400 V 3-ph</td></tr>
+                    <tr><th scope="row">Charge time (10&rarr;80%)</th><td>~5 h (60 kWh pack)</td></tr>
+                    <tr><th scope="row">IP rating</th><td>IP55</td></tr>
+                    <tr><th scope="row">Warranty</th><td>5 years</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-e"><img class="ph-img" src="assets/img/solar-canopy.svg" alt="Home S1 solar bundle with rooftop panels feeding a charger"><span class="ph-label">Home S1 Solar Bundle</span></div></div>
+              <div class="product-body">
+                <h3>Home S1 Solar Bundle</h3>
+                <div class="chip-row">
+                  <span class="chip">PV integration</span>
+                  <span class="chip">Surplus mode</span>
+                </div>
+                <p>The S1 plus a PV gateway: charge exclusively on rooftop surplus, or blend solar and
+                  grid to hit your morning departure time at the lowest cost.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Power output</th><td>1.4&ndash;11 kW adaptive</td></tr>
+                    <tr><th scope="row">Connector</th><td>Type 2 (tethered)</td></tr>
+                    <tr><th scope="row">PV input</th><td>Any inverter (meter clamp)</td></tr>
+                    <tr><th scope="row">Modes</th><td>Solar-only / Blend / Boost</td></tr>
+                    <tr><th scope="row">IP rating</th><td>IP55</td></tr>
+                    <tr><th scope="row">Warranty</th><td>5 years</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- --- Business --- -->
+        <div class="tab-panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business" hidden>
+          <div class="grid grid-2">
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-b"><img class="ph-img" src="assets/img/business-plaza.svg" alt="Stackly Pro DC90 chargers at an office plaza"><span class="ph-label">Stackly Pro DC90</span></div></div>
+              <div class="product-body">
+                <h3>Stackly Pro DC90</h3>
+                <div class="chip-row">
+                  <span class="chip">Dual-port</span>
+                  <span class="chip">Fleet queuing</span>
+                  <span class="chip">OCPP 2.0.1</span>
+                </div>
+                <p>Depot and destination fast charging. Two vehicles at once, smart power sharing, and
+                  per-driver billing out of the box.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Power output</th><td>90 kW DC (2&times;45 shared)</td></tr>
+                    <tr><th scope="row">Connectors</th><td>CCS2 + CHAdeMO</td></tr>
+                    <tr><th scope="row">Input voltage</th><td>400 V 3-ph</td></tr>
+                    <tr><th scope="row">Charge time (10&rarr;80%)</th><td>~35 min (60 kWh pack)</td></tr>
+                    <tr><th scope="row">IP rating</th><td>IP54</td></tr>
+                    <tr><th scope="row">Warranty</th><td>5 years</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-f"><img class="ph-img" src="assets/img/fleet-depot.svg" alt="Fleet depot with vans charging under a gantry"><span class="ph-label">Fleet Management Suite</span></div></div>
+              <div class="product-body">
+                <h3>Fleet Management Suite</h3>
+                <div class="chip-row">
+                  <span class="chip">Software</span>
+                  <span class="chip">API access</span>
+                </div>
+                <p>The control room for your depot: schedule departures, cap site load, reimburse
+                  home charging, and export everything to your fuel-card system.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Vehicles</th><td>Up to 5,000</td></tr>
+                    <tr><th scope="row">Load management</th><td>Site-level dynamic</td></tr>
+                    <tr><th scope="row">Billing</th><td>Driver / dept / vehicle</td></tr>
+                    <tr><th scope="row">Integrations</th><td>REST + OCPI</td></tr>
+                    <tr><th scope="row">Uptime SLA</th><td>99.9%</td></tr>
+                    <tr><th scope="row">Trial</th><td>60 days free</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- --- Highway --- -->
+        <div class="tab-panel" role="tabpanel" id="panel-highway" aria-labelledby="tab-highway" hidden>
+          <div class="grid grid-2">
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-c"><img class="ph-img" src="assets/img/highway-ultra.svg" alt="Stackly Ultra 350 highway charging canopy"><span class="ph-label">Stackly Ultra 350</span></div></div>
+              <div class="product-body">
+                <h3>Stackly Ultra 350</h3>
+                <div class="chip-row">
+                  <span class="chip">Liquid-cooled</span>
+                  <span class="chip">350 kW</span>
+                  <span class="chip">Plug &amp; Charge</span>
+                </div>
+                <p>Corridor charging at the speed of a coffee stop. 300 km of range in under 15
+                  minutes for 800 V vehicles.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Power output</th><td>350 kW DC peak</td></tr>
+                    <tr><th scope="row">Connector</th><td>CCS2 (liquid-cooled)</td></tr>
+                    <tr><th scope="row">Input voltage</th><td>400 V 3-ph / MV skid</td></tr>
+                    <tr><th scope="row">Charge time (10&rarr;80%)</th><td>~18 min (80 kWh pack)</td></tr>
+                    <tr><th scope="row">IP rating</th><td>IP54</td></tr>
+                    <tr><th scope="row">Warranty</th><td>5 years</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card product-card">
+              <div class="product-media"><div class="ph ph-d"><img class="ph-img" src="assets/img/solar-canopy.svg" alt="Solar canopy plaza charging station"><span class="ph-label">Solar Canopy Plaza</span></div></div>
+              <div class="product-body">
+                <h3>Solar Canopy Plaza</h3>
+                <div class="chip-row">
+                  <span class="chip">Turnkey site</span>
+                  <span class="chip">Battery buffer</span>
+                </div>
+                <p>A complete plaza: 4&ndash;12 Ultra stalls under a PV canopy with battery buffering
+                  that slashes grid connection costs.</p>
+                <table class="product-specs">
+                  <tbody>
+                    <tr><th scope="row">Stalls</th><td>4&ndash;12 &times; Ultra 350</td></tr>
+                    <tr><th scope="row">Canopy PV</th><td>Up to 400 kWp</td></tr>
+                    <tr><th scope="row">Battery buffer</th><td>500 kWh&ndash;2 MWh</td></tr>
+                    <tr><th scope="row">Grid draw</th><td>Reduced up to 60%</td></tr>
+                    <tr><th scope="row">Build time</th><td>~16 weeks</td></tr>
+                    <tr><th scope="row">Warranty</th><td>5 years</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Comparison table ==================== -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Compare</span>
+          <h2>S1 vs DC90 vs Ultra 350</h2>
+        </div>
+
+        <div class="table-wrap" data-reveal>
+          <table class="spec-table">
+            <caption class="visually-hidden">Comparison of Stackly charger models</caption>
+            <thead>
+              <tr>
+                <th scope="col">Specification</th>
+                <th scope="col">Home S1</th>
+                <th scope="col" class="col-highlight">Pro DC90</th>
+                <th scope="col">Ultra 350</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Power output</th>
+                <td>11 kW AC</td>
+                <td class="col-highlight">90 kW DC</td>
+                <td>350 kW DC</td>
+              </tr>
+              <tr>
+                <th scope="row">Connector types</th>
+                <td>Type 2</td>
+                <td class="col-highlight">CCS2 + CHAdeMO</td>
+                <td>CCS2 (liquid-cooled)</td>
+              </tr>
+              <tr>
+                <th scope="row">Input voltage</th>
+                <td>230/400 V</td>
+                <td class="col-highlight">400 V 3-ph</td>
+                <td>400 V / MV skid</td>
+              </tr>
+              <tr>
+                <th scope="row">10&rarr;80% (60 kWh)</th>
+                <td>~5 h</td>
+                <td class="col-highlight">~35 min</td>
+                <td>~12 min</td>
+              </tr>
+              <tr>
+                <th scope="row">IP rating</th>
+                <td>IP55</td>
+                <td class="col-highlight">IP54</td>
+                <td>IP54</td>
+              </tr>
+              <tr>
+                <th scope="row">Warranty</th>
+                <td>5 years</td>
+                <td class="col-highlight">5 years</td>
+                <td>5 years</td>
+              </tr>
+              <tr>
+                <th scope="row">Best for</th>
+                <td>Driveways</td>
+                <td class="col-highlight">Fleets &amp; retail</td>
+                <td>Highway corridors</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Quiz teaser + brochure ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="quiz-teaser" data-reveal>
+          <div>
+            <span class="eyebrow">Not sure?</span>
+            <h3>Which charger fits you?</h3>
+            <p>Answer three quick questions about your site and vehicles, and our team will match
+              you to the right hardware — no obligation.</p>
+          </div>
+          <a href="contact.html" class="btn btn-accent">Take the 1-minute quiz</a>
+        </div>
+
+        <div class="cta-banner" style="margin-top: var(--space-4);" data-reveal>
+          <h2>Want the full spec sheets?</h2>
+          <p>Download the 2026 product brochure with dimensioned drawings, electrical requirements, and site-planning guides.</p>
+          <a href="#" class="btn btn-ghost" aria-disabled="true">Download brochure (PDF, coming soon)</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>

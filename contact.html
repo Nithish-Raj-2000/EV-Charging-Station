@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Stackly — Get a Quote for EV Charging</title>
+  <meta name="description" content="Get a tailored EV charging proposal within 48 hours. Contact Stackly for home wallboxes, fleet depots, or highway fast-charging plazas.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="header-slot"></div>
+
+  <main id="main">
+
+    <!-- ==================== Page hero ==================== -->
+    <section class="page-hero">
+      <img class="page-hero-art" src="assets/img/hero-stations.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Contact</span>
+        </nav>
+        <h1>Let's get you charging</h1>
+        <p class="lede">Tell us about your project — a driveway, a depot, or a highway plaza — and
+          we'll reply with a tailored proposal within 48 hours.</p>
+      </div>
+    </section>
+
+    <!-- ==================== Split: form + info ==================== -->
+    <section class="section">
+      <div class="container contact-split">
+
+        <form class="contact-form-card form-grid" data-validate novalidate data-reveal>
+          <h2 style="font-size: var(--text-h3);">Get a quote</h2>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="contactName">Full name</label>
+              <input type="text" id="contactName" name="name" required autocomplete="name">
+              <span class="field-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" required autocomplete="email">
+              <span class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="contactPhone">Phone <span class="text-muted">(optional)</span></label>
+              <input type="tel" id="contactPhone" name="phone" autocomplete="tel">
+              <span class="field-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" name="subject" required>
+                <option value="">What are you planning?&hellip;</option>
+                <option>Home charging (Home S1)</option>
+                <option>Workplace or retail (Pro DC90)</option>
+                <option>Fleet depot</option>
+                <option>Highway plaza (Ultra 350)</option>
+                <option>Solar canopy</option>
+                <option>Partnership / press</option>
+              </select>
+              <span class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" minlength="20" required
+              placeholder="Where is the site, how many vehicles, and when do you want to go live?"></textarea>
+            <span class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field field-consent">
+            <input type="checkbox" id="contactConsent" name="consent" required>
+            <label for="contactConsent">I agree that Stackly may store my details to respond to
+              this enquiry, as described in the Privacy Policy.</label>
+            <span class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-accent">
+            <span class="spinner" aria-hidden="true"></span>
+            Send message
+          </button>
+          <p class="form-note">We respond within one business day. No newsletters unless you ask.</p>
+        </form>
+
+        <aside class="info-card" data-reveal>
+          <h2 style="font-size: var(--text-h3);">Headquarters</h2>
+
+          <div class="info-list">
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <h4>Address</h4>
+                <p>Stackly Energy Ltd.<br>42 Voltaic Avenue, Innovation District<br>Berlin 10115, Germany</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2.05z"/></svg>
+              <div>
+                <h4>Phone</h4>
+                <p>+49 30 000 0000<br>24/7 driver hotline: +49 800 STACKLY</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <div>
+                <h4>Email</h4>
+                <p>hello@stackly.example<br>support@stackly.example</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              <div>
+                <h4>Hours</h4>
+                <p>Mon&ndash;Fri 09:00&ndash;18:00 CET<br>Network support: always on</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-placeholder" role="img" aria-label="Map placeholder showing Stackly headquarters location in Berlin">
+            <span class="map-pin" aria-hidden="true"></span>
+            <span class="map-note">Interactive map coming soon</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container">
+        <p class="contact-mini-cta" data-reveal>
+          Prefer email? Write to <a href="mailto:hello@stackly.example">hello@stackly.example</a>
+          — a human reads every message.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>

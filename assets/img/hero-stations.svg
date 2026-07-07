@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" preserveAspectRatio="xMaxYMax slice">
+  <defs>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c241d"/><stop offset="1" stop-color="#0c100d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- distant skyline -->
+  <g fill="#0d130e" opacity="0.6">
+    <rect x="20"   y="330" width="90"  height="190"/>
+    <rect x="130"  y="392" width="60"  height="128"/>
+    <rect x="330"  y="360" width="80"  height="160"/>
+    <rect x="430"  y="410" width="55"  height="110"/>
+    <rect x="870"  y="370" width="75"  height="150"/>
+    <rect x="1290" y="340" width="90"  height="180"/>
+  </g>
+  <g fill="#2BEE34" opacity="0.18">
+    <rect x="38" y="352" width="10" height="6"/><rect x="62" y="352" width="10" height="6"/>
+    <rect x="38" y="374" width="10" height="6"/><rect x="348" y="380" width="10" height="6"/>
+    <rect x="372" y="402" width="10" height="6"/><rect x="1308" y="360" width="10" height="6"/>
+    <rect x="1332" y="382" width="10" height="6"/><rect x="888" y="390" width="10" height="6"/>
+  </g>
+
+  <!-- ground -->
+  <line x1="0" y1="520" x2="1400" y2="520" stroke="rgba(43,238,52,0.3)" stroke-width="2"/>
+  <line x1="0" y1="534" x2="1400" y2="534" stroke="rgba(43,238,52,0.08)" stroke-width="8"
+        stroke-dasharray="60 40">
+    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- charging pillar left -->
+  <g>
+    <rect x="180" y="336" width="72" height="184" rx="12" fill="url(#body)"
+          stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+    <rect x="192" y="356" width="48" height="44" rx="6" fill="#06140a" stroke="rgba(43,238,52,0.45)"/>
+    <path d="M220 362 L209 382h8l-5 16 15-22h-8l4-14Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+    </path>
+    <rect x="192" y="412" width="3" height="86" rx="1.5" fill="#2BEE34" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- canopy hub -->
+  <g>
+    <rect x="540" y="272" width="330" height="14" rx="7" fill="#10160f" stroke="rgba(43,238,52,0.45)"/>
+    <rect x="548" y="278" width="314" height="3" rx="1.5" fill="#2BEE34" opacity="0.6" filter="url(#g)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="560" y="286" width="12" height="234" fill="#0f150f" stroke="rgba(43,238,52,0.3)"/>
+    <rect x="838" y="286" width="12" height="234" fill="#0f150f" stroke="rgba(43,238,52,0.3)"/>
+    <rect x="648" y="368" width="60" height="152" rx="10" fill="url(#body)"
+          stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+    <rect x="658" y="384" width="40" height="36" rx="5" fill="#06140a" stroke="rgba(43,238,52,0.45)"/>
+    <path d="M681 389 L672 405h7l-4 13 12-18h-7l3-11Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- car + charging pillar right -->
+  <g>
+    <path d="M980 480 C972 474 971 460 979 453 C994 445 1014 441 1034 438 C1052 420 1078 409 1108 408
+             C1140 407 1168 413 1189 430 C1209 436 1226 442 1232 451 C1237 459 1237 470 1232 477
+             L1222 483 L1222 487 A27 27 0 0 1 1168 487 L1058 487 A27 27 0 0 1 1004 487 L992 486
+             C984 485 981 483 980 480 Z"
+          fill="url(#body)" stroke="rgba(43,238,52,0.4)" stroke-width="1.5"/>
+    <path d="M1034 438 C1052 420 1078 409 1108 408 C1140 407 1168 413 1189 430"
+          fill="none" stroke="#2BEE34" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+    <circle cx="1031" cy="487" r="21" fill="#050705" stroke="#0d120e" stroke-width="2"/>
+    <circle cx="1031" cy="487" r="12" fill="#0d1410" stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+    <circle cx="1195" cy="487" r="21" fill="#050705" stroke="#0d120e" stroke-width="2"/>
+    <circle cx="1195" cy="487" r="12" fill="#0d1410" stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+    <circle cx="1208" cy="446" r="4" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <rect x="1300" y="384" width="58" height="136" rx="10" fill="url(#body)"
+          stroke="rgba(43,238,52,0.5)" stroke-width="1.5"/>
+    <rect x="1310" y="400" width="38" height="34" rx="5" fill="#06140a" stroke="rgba(43,238,52,0.45)"/>
+    <path d="M1332 405 L1323 420h7l-4 12 12-17h-7l3-10Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- cable with flowing energy -->
+    <path d="M1300 452 C1268 490 1238 486 1212 448" fill="none"
+          stroke="#131a15" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1300 452 C1268 490 1238 486 1212 448" fill="none"
+          stroke="#2BEE34" stroke-width="2.5" stroke-linecap="round" filter="url(#g)"
+          stroke-dasharray="16 60">
+      <animate attributeName="stroke-dashoffset" from="0" to="-76" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- rising energy particles -->
+  <g fill="#2BEE34">
+    <circle cx="320" r="3" cy="520" opacity="0">
+      <animate attributeName="cy" values="520;240" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="770" r="2.5" cy="520" opacity="0">
+      <animate attributeName="cy" values="520;200" dur="9s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0" dur="9s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1120" r="3.5" cy="520" opacity="0">
+      <animate attributeName="cy" values="520;260" dur="6s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="6s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

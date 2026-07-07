@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24321a"/><stop offset="1" stop-color="#0b0e0b"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(43,238,52,0.2)" stroke-width="2"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#2BEE34" stroke-width="2"
+          stroke-dasharray="110 832" stroke-linecap="round" filter="url(#g)">
+    <animateTransform attributeName="transform" type="rotate" from="240 200 200" to="600 200 200"
+                      dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="158" r="52" fill="#111812" stroke="rgba(43,238,52,0.45)" stroke-width="2.5"/>
+  <path d="M96 330 C104 268 144 238 200 238 C256 238 296 268 304 330"
+        fill="#111812" stroke="rgba(43,238,52,0.45)" stroke-width="2.5"/>
+  <path d="M292 118 L278 142h10l-6 20 18-26h-10l4-14Z" fill="#2BEE34" filter="url(#g)">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
+  </path>
+</svg>

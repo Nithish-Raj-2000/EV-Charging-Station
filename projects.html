@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Stackly Charging Installations Worldwide</title>
+  <meta name="description" content="A gallery of Stackly EV charging installations: residential wallboxes, commercial depots, highway plazas, and solar canopies.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/filter.js" defer></script>
+  <script src="js/tilt.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="header-slot"></div>
+
+  <main id="main">
+
+    <!-- ==================== Page hero ==================== -->
+    <section class="page-hero">
+      <img class="page-hero-art" src="assets/img/hero-stations.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Projects</span>
+        </nav>
+        <h1>Built. Plugged in. Live.</h1>
+        <p class="lede">A selection of Stackly installations across four continents — filter by
+          segment and click any project for details.</p>
+      </div>
+    </section>
+
+    <!-- ==================== Filterable gallery ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-filter="residential" aria-pressed="false">Residential</button>
+          <button class="filter-chip" type="button" data-filter="commercial" aria-pressed="false">Commercial</button>
+          <button class="filter-chip" type="button" data-filter="highway" aria-pressed="false">Highway</button>
+          <button class="filter-chip" type="button" data-filter="solar" aria-pressed="false">Solar</button>
+        </div>
+
+        <div class="projects-grid" data-filter-grid>
+          <button class="project-card" type="button" data-category="highway"
+                  data-title="A7 Corridor Plaza" data-meta="Hamburg, Germany · 8 × Ultra 350 · 2.8 MW · 2024">
+            <div class="ph ph-c"></div>
+            <span class="project-scrim">
+              <span class="chip">Highway</span>
+              <span class="project-title">A7 Corridor Plaza</span>
+              <span class="project-meta">Hamburg, DE &middot; 2.8 MW &middot; 2024</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="commercial"
+                  data-title="Cityfleet Central Depot" data-meta="Rotterdam, Netherlands · 24 × Pro DC90 · 2.1 MW · 2023">
+            <div class="ph ph-b"></div>
+            <span class="project-scrim">
+              <span class="chip">Commercial</span>
+              <span class="project-title">Cityfleet Central Depot</span>
+              <span class="project-meta">Rotterdam, NL &middot; 2.1 MW &middot; 2023</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="residential"
+                  data-title="Aurora Residences" data-meta="Oslo, Norway · 120 × Home S1 · 1.3 MW · 2025">
+            <div class="ph ph-a"></div>
+            <span class="project-scrim">
+              <span class="chip">Residential</span>
+              <span class="project-title">Aurora Residences</span>
+              <span class="project-meta">Oslo, NO &middot; 1.3 MW &middot; 2025</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="solar"
+                  data-title="Solaris Park Canopy" data-meta="Sevilla, Spain · 12 × Ultra 350 + 380 kWp PV · 2025">
+            <div class="ph ph-f"></div>
+            <span class="project-scrim">
+              <span class="chip">Solar</span>
+              <span class="project-title">Solaris Park Canopy</span>
+              <span class="project-meta">Sevilla, ES &middot; 380 kWp PV &middot; 2025</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="highway"
+                  data-title="Route 66 Supersite" data-meta="Flagstaff, USA · 10 × Ultra 350 · 3.5 MW · 2026">
+            <div class="ph ph-d"></div>
+            <span class="project-scrim">
+              <span class="chip">Highway</span>
+              <span class="project-title">Route 66 Supersite</span>
+              <span class="project-meta">Flagstaff, US &middot; 3.5 MW &middot; 2026</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="commercial"
+                  data-title="Harbourfront Retail Hub" data-meta="Singapore · 8 × Pro DC90 · 720 kW · 2024">
+            <div class="ph ph-e"></div>
+            <span class="project-scrim">
+              <span class="chip">Commercial</span>
+              <span class="project-title">Harbourfront Retail Hub</span>
+              <span class="project-meta">Singapore &middot; 720 kW &middot; 2024</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="residential"
+                  data-title="Maple Grove Estate" data-meta="Toronto, Canada · 64 × Home S1 · 700 kW · 2024">
+            <div class="ph ph-b"></div>
+            <span class="project-scrim">
+              <span class="chip">Residential</span>
+              <span class="project-title">Maple Grove Estate</span>
+              <span class="project-meta">Toronto, CA &middot; 700 kW &middot; 2024</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="solar"
+                  data-title="Desert Bloom Oasis" data-meta="Dubai, UAE · 6 × Ultra 350 + 400 kWp PV + 1 MWh battery · 2026">
+            <div class="ph ph-c"></div>
+            <span class="project-scrim">
+              <span class="chip">Solar</span>
+              <span class="project-title">Desert Bloom Oasis</span>
+              <span class="project-meta">Dubai, AE &middot; 1 MWh buffer &middot; 2026</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="highway"
+                  data-title="M1 North Gateway" data-meta="Leeds, UK · 6 × Ultra 350 · 2.1 MW · 2025">
+            <div class="ph ph-a"></div>
+            <span class="project-scrim">
+              <span class="chip">Highway</span>
+              <span class="project-title">M1 North Gateway</span>
+              <span class="project-meta">Leeds, UK &middot; 2.1 MW &middot; 2025</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="commercial"
+                  data-title="Ampera Motors Campus" data-meta="Munich, Germany · 40 × Pro DC90 · 3.6 MW · 2026">
+            <div class="ph ph-d"></div>
+            <span class="project-scrim">
+              <span class="chip">Commercial</span>
+              <span class="project-title">Ampera Motors Campus</span>
+              <span class="project-meta">Munich, DE &middot; 3.6 MW &middot; 2026</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="residential"
+                  data-title="Sakura Heights" data-meta="Osaka, Japan · 88 × Home S1 · 970 kW · 2025">
+            <div class="ph ph-e"></div>
+            <span class="project-scrim">
+              <span class="chip">Residential</span>
+              <span class="project-title">Sakura Heights</span>
+              <span class="project-meta">Osaka, JP &middot; 970 kW &middot; 2025</span>
+            </span>
+          </button>
+
+          <button class="project-card" type="button" data-category="solar"
+                  data-title="Grid-Zero Logistics Yard" data-meta="Melbourne, Australia · 16 × Pro DC90 + 350 kWp PV · 2025">
+            <div class="ph ph-f"></div>
+            <span class="project-scrim">
+              <span class="chip">Solar</span>
+              <span class="project-title">Grid-Zero Logistics Yard</span>
+              <span class="project-meta">Melbourne, AU &middot; 350 kWp PV &middot; 2025</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3D showcase ==================== -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="showcase-3d" data-reveal>
+          <div class="showcase-stage" aria-label="Interactive 3D charger model — drag horizontally to rotate">
+            <div class="rotator" data-rotator aria-hidden="true">
+              <div class="rotator-face"><span class="face-glow"></span>Front</div>
+              <div class="rotator-face"><span class="face-glow"></span>Side</div>
+              <div class="rotator-face"><span class="face-glow"></span>Back</div>
+              <div class="rotator-face"><span class="face-glow"></span>Side</div>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow">3D showcase</span>
+            <h3>Inspect the Ultra 350 from every angle</h3>
+            <p>Drag the model to rotate it. This placeholder stage will host a full glTF render of
+              the Ultra 350 — cable management, canopy mount, and all.</p>
+            <span class="showcase-hint">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>
+              Drag to rotate
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <h2>Your site could be next</h2>
+          <p>From a single wallbox to a multi-megawatt plaza — tell us what you're planning.</p>
+          <a href="contact.html" class="btn btn-accent">Start a Project</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <!-- ==================== Lightbox ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-media"></div>
+      <div class="lightbox-caption">
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-meta"></p>
+      </div>
+      <button class="lightbox-close" type="button" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <button class="lightbox-prev" type="button" aria-label="Previous project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="lightbox-next" type="button" aria-label="Next project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>

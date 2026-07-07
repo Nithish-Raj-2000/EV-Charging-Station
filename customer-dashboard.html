@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Charging — Stackly</title>
+  <meta name="description" content="Stackly customer dashboard — live charging session, wallet, history, and favorite stations.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="dash-body" data-role="customer">
+
+  <aside class="dash-sidebar">
+    <a class="auth-logo dash-logo" href="index.html">
+      <span class="bolt" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+      </span>
+      <span>Stack<span class="accent">ly</span></span>
+    </a>
+
+    <nav class="dash-nav" aria-label="Dashboard">
+      <a href="#" class="is-active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+        Overview
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+        My Sessions
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M16 12.5h3M2 10h20"/></svg>
+        Wallet
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Stations
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v.01M12 7a2.5 2.5 0 0 1 1.6 4.4c-.8.7-1.6 1.2-1.6 2.6"/></svg>
+        Support
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.15-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14.1 5l-.35-2.5h-4L9.4 5a7 7 0 0 0-2.4 1.4l-2.35-.95-2 3.46 2 1.55A7 7 0 0 0 4.5 12c0 .47.05.94.15 1.4l-2 1.55 2 3.46 2.35-.95a7 7 0 0 0 2.4 1.4l.35 2.5h4l.35-2.5a7 7 0 0 0 2.4-1.4l2.35.95 2-3.46-2-1.55c.1-.46.15-.93.15-1.4Z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="dash-side-footer">
+      <div class="dash-user">
+        <span class="avatar" data-user-initials>–</span>
+        <div>
+          <b data-user-name>Customer</b>
+          <small data-user-email>&nbsp;</small>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm js-logout" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <div>
+        <h1>Welcome back, <span class="accent" data-user-first>driver</span></h1>
+        <p class="dash-date" data-today></p>
+      </div>
+      <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> CHARGING IN PROGRESS</span>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Current session — Nexdrive Central, Bay 4</h2>
+        <span class="hint">started 12:41</span>
+      </div>
+      <div class="session-panel">
+        <div class="batt-wrap" role="img" aria-label="Battery at 68 percent and charging">
+          <svg class="batt-ring" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="ring-track2" cx="90" cy="90" r="70" fill="none" stroke-width="12"/>
+            <circle id="ringProgress" cx="90" cy="90" r="70" fill="none" stroke-width="12"
+                    stroke-linecap="round" transform="rotate(-90 90 90)"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-val"><b id="ringVal">0</b>%</span>
+            <small>charging</small>
+          </div>
+        </div>
+
+        <dl class="session-meta">
+          <div class="meta-row">
+            <dt>Power delivery</dt>
+            <dd><span class="accent" data-live-kw>24.1</span> kW</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Energy added</dt>
+            <dd>21.4 kWh</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Est. time to 80%</dt>
+            <dd>~18 min</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Cost so far</dt>
+            <dd>$6.84</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Vehicle</dt>
+            <dd class="muted">Polestar 2 &middot; STK-4821</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="dash-row-3">
+      <div class="panel">
+        <div class="panel-head"><h2>Wallet</h2></div>
+        <p class="wallet-value"><span class="unit">$</span><span data-count="58.20" data-decimals="2">0</span></p>
+        <p class="sub">Auto top-up at $10.00</p>
+        <button class="btn btn-accent btn-sm" type="button">Add funds</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Plan</h2></div>
+        <p class="wallet-value">FlexCharge<span class="unit">+</span></p>
+        <p class="sub">Renews Aug 2, 2026 &middot; $14/mo</p>
+        <button class="btn btn-ghost btn-sm" type="button">Manage plan</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>CO&#8322; saved</h2></div>
+        <p class="wallet-value"><span data-count="148">0</span><span class="unit"> kg</span></p>
+        <p class="sub">This year vs. petrol equivalent</p>
+        <button class="btn btn-ghost btn-sm" type="button">View impact</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent sessions</h2>
+        <a class="auth-link" href="404dash.html">View all &rarr;</a>
+      </div>
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr><th>Date</th><th>Station</th><th>Energy</th><th>Duration</th><th>Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Jul 05</td><td>Voltura Hub A1</td>
+              <td class="mono">38.6 kWh</td><td class="mono">27 min</td><td class="mono">$11.98</td>
+            </tr>
+            <tr>
+              <td class="mono">Jul 02</td><td>Gridline Plaza</td>
+              <td class="mono">22.1 kWh</td><td class="mono">41 min</td><td class="mono">$6.63</td>
+            </tr>
+            <tr>
+              <td class="mono">Jun 28</td><td>Home wallbox</td>
+              <td class="mono">44.0 kWh</td><td class="mono">6 h 20</td><td class="mono">$5.28</td>
+            </tr>
+            <tr>
+              <td class="mono">Jun 24</td><td>Nexdrive Central</td>
+              <td class="mono">31.7 kWh</td><td class="mono">22 min</td><td class="mono">$9.83</td>
+            </tr>
+            <tr>
+              <td class="mono">Jun 20</td><td>Solaris Park P2</td>
+              <td class="mono">18.9 kWh</td><td class="mono">35 min</td><td class="mono">$5.67</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Favorite stations</h2></div>
+      <div class="fav-row">
+        <a class="fav-chip" href="404dash.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+          Nexdrive Central <small>1.2 km</small>
+        </a>
+        <a class="fav-chip" href="404dash.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+          Voltura Hub A1 <small>4.8 km</small>
+        </a>
+        <a class="fav-chip" href="404dash.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+          Solaris Park P2 <small>7.5 km</small>
+        </a>
+        <a class="fav-chip" href="404dash.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+          Home wallbox <small>0 km</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

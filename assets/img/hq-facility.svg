@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121a14"/><stop offset="1" stop-color="#0a0c0a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c241d"/><stop offset="1" stop-color="#0d110e"/>
+    </linearGradient>
+    <filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- HQ building -->
+  <g>
+    <rect x="150" y="110" width="360" height="290" fill="#0e1511" stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <rect x="150" y="110" width="360" height="46" fill="#101812" stroke="rgba(43,238,52,0.3)"/>
+    <!-- bolt sign -->
+    <path d="M338 118 L324 142h10l-7 22 20-28h-10l5-16Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- window grid -->
+    <g fill="#0a1410" stroke="rgba(43,238,52,0.25)">
+      <rect x="176" y="180" width="64" height="42"/><rect x="264" y="180" width="64" height="42"/>
+      <rect x="352" y="180" width="64" height="42"/><rect x="440" y="180" width="46" height="42"/>
+      <rect x="176" y="246" width="64" height="42"/><rect x="264" y="246" width="64" height="42"/>
+      <rect x="352" y="246" width="64" height="42"/><rect x="440" y="246" width="46" height="42"/>
+    </g>
+    <rect x="264" y="180" width="64" height="42" fill="rgba(43,238,52,0.14)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="352" y="246" width="64" height="42" fill="rgba(43,238,52,0.1)">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <!-- entrance -->
+    <rect x="300" y="330" width="76" height="70" fill="#0a1410" stroke="rgba(43,238,52,0.35)"/>
+    <line x1="338" y1="330" x2="338" y2="400" stroke="rgba(43,238,52,0.3)"/>
+  </g>
+
+  <!-- test chargers outside -->
+  <g>
+    <rect x="580" y="272" width="66" height="128" rx="10" fill="url(#body)"
+          stroke="rgba(43,238,52,0.55)" stroke-width="2"/>
+    <rect x="591" y="288" width="44" height="36" rx="6" fill="#06140a" stroke="rgba(43,238,52,0.45)"/>
+    <path d="M617 293 L607 311h7l-4 14 13-19h-7l3-10Z" fill="#2BEE34" filter="url(#g)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <rect x="686" y="286" width="58" height="114" rx="10" fill="url(#body)"
+          stroke="rgba(43,238,52,0.4)" stroke-width="2"/>
+    <rect x="696" y="300" width="38" height="32" rx="6" fill="#06140a" stroke="rgba(43,238,52,0.35)"/>
+    <path d="M718 305 L709 321h7l-4 12 12-17h-7l3-9Z" fill="#2BEE34" opacity="0.8" filter="url(#g)">
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <line x1="0" y1="400" x2="800" y2="400" stroke="rgba(43,238,52,0.3)" stroke-width="2"/>
+  <!-- walkway lights -->
+  <g fill="#2BEE34">
+    <circle cx="120" cy="440" r="4" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="400" cy="452" r="4" opacity="0.4">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="444" r="4" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

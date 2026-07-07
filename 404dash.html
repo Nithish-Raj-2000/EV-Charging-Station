@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Sector Offline | Stackly Dashboard</title>
+  <meta name="description" content="Dashboard route not found — this sector is offline on the Stackly grid map.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="error-body">
+
+  <main class="error-page">
+    <canvas id="heroCanvas" class="auth-canvas" aria-hidden="true"></canvas>
+
+    <a class="auth-logo" href="index.html">
+      <span class="bolt" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+      </span>
+      <span>Stack<span class="accent">ly</span></span>
+    </a>
+
+    <div class="hud">
+      <span class="hud-corner tl" aria-hidden="true"></span>
+      <span class="hud-corner tr" aria-hidden="true"></span>
+      <span class="hud-corner bl" aria-hidden="true"></span>
+      <span class="hud-corner br" aria-hidden="true"></span>
+
+      <div class="radar" aria-hidden="true">
+        <span class="radar-sweep"></span>
+        <span class="radar-blip"></span>
+        <span class="radar-blip b2"></span>
+      </div>
+
+      <p class="hud-code glitch" data-text="404" aria-hidden="true">404</p>
+      <h1>Sector offline</h1>
+
+      <div class="hud-lines" aria-hidden="true">
+        <p class="hud-line">scanning dashboard sectors&hellip;</p>
+        <p class="hud-line">route not found on the grid map</p>
+        <p class="hud-line">status: 404 &mdash; sector offline<span class="hud-cursor"></span></p>
+      </div>
+
+      <p class="error-msg">This dashboard route doesn&rsquo;t exist or has been decommissioned.
+        Head back to your command center.</p>
+
+      <div class="error-actions">
+        <a href="login.html" class="btn btn-accent js-dash-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+          </svg>
+          Return to Dashboard
+        </a>
+        <a href="index.html" class="btn btn-ghost">Main Site</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — Stackly</title>
+  <meta name="description" content="Stackly admin dashboard — monitor stations, live sessions, energy, and revenue across the network.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/nav.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="dash-body" data-role="admin">
+
+  <aside class="dash-sidebar">
+    <a class="auth-logo dash-logo" href="index.html">
+      <span class="bolt" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+      </span>
+      <span>Stack<span class="accent">ly</span></span>
+    </a>
+
+    <nav class="dash-nav" aria-label="Dashboard">
+      <a href="#" class="is-active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+        Overview
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Stations
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+        Sessions
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        Energy
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg>
+        Billing
+      </a>
+      <a href="404dash.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.15-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14.1 5l-.35-2.5h-4L9.4 5a7 7 0 0 0-2.4 1.4l-2.35-.95-2 3.46 2 1.55A7 7 0 0 0 4.5 12c0 .47.05.94.15 1.4l-2 1.55 2 3.46 2.35-.95a7 7 0 0 0 2.4 1.4l.35 2.5h4l.35-2.5a7 7 0 0 0 2.4-1.4l2.35.95 2-3.46-2-1.55c.1-.46.15-.93.15-1.4Z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="dash-side-footer">
+      <div class="dash-user">
+        <span class="avatar" data-user-initials>–</span>
+        <div>
+          <b data-user-name>Admin</b>
+          <small data-user-email>&nbsp;</small>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm js-logout" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <div>
+        <h1>Grid <span class="accent">Overview</span></h1>
+        <p class="dash-date" data-today></p>
+      </div>
+      <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> ALL SYSTEMS NOMINAL</span>
+    </header>
+
+    <section class="stat-grid" aria-label="Network stats">
+      <article class="stat-card">
+        <span class="stat-delta">+4 this week</span>
+        <span class="stat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="10" height="18" rx="2"/><path d="M12 8l-2 3.5h4L12 15M19 8h1.5v3"/></svg>
+        </span>
+        <div class="value"><span data-count="128">0</span><span class="unit">/132</span></div>
+        <p class="label">Stations online</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-delta">+12%</span>
+        <span class="stat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
+        </span>
+        <div class="value"><span data-count="87">0</span></div>
+        <p class="label">Active sessions</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-delta">+8%</span>
+        <span class="stat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        </span>
+        <div class="value"><span data-count="4.6" data-decimals="1">0</span><span class="unit"> MWh</span></div>
+        <p class="label">Energy today</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-delta">+5%</span>
+        <span class="stat-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg>
+        </span>
+        <div class="value"><span class="unit">$</span><span data-count="12480">0</span></div>
+        <p class="label">Revenue today</p>
+      </article>
+    </section>
+
+    <section class="dash-row">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Energy delivered — last 24h</h2>
+          <span class="hint">kWh / hour</span>
+        </div>
+        <canvas id="energyChart" aria-label="Line chart of energy delivered per hour over the last 24 hours" role="img"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Live activity</h2>
+          <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+        </div>
+        <ul class="feed" id="liveFeed">
+          <li><span class="feed-dot"></span><p><b>Voltura Hub A1</b> — bay 2 started a 350 kW session</p><time>2m</time></li>
+          <li><span class="feed-dot info"></span><p><b>Gridline Plaza</b> — payment terminal updated</p><time>9m</time></li>
+          <li><span class="feed-dot"></span><p><b>Nexdrive Central</b> — session completed, 52.7 kWh</p><time>14m</time></li>
+          <li><span class="feed-dot warn"></span><p><b>Solaris Park P2</b> — cabinet temp above threshold</p><time>21m</time></li>
+          <li><span class="feed-dot"></span><p><b>Cityfleet Depot</b> — 12 fleet vehicles queued overnight</p><time>33m</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Stations</h2>
+        <a class="auth-link" href="404dash.html">View all &rarr;</a>
+      </div>
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Station</th><th>Location</th><th>Power</th><th>Utilization</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Voltura Hub A1</td><td class="muted">Austin, TX</td>
+              <td class="mono">350 kW</td><td class="mono">82%</td>
+              <td><span class="badge badge-online">Online</span></td>
+            </tr>
+            <tr>
+              <td>Gridline Plaza</td><td class="muted">Denver, CO</td>
+              <td class="mono">150 kW</td><td class="mono">64%</td>
+              <td><span class="badge badge-charging">Charging</span></td>
+            </tr>
+            <tr>
+              <td>Nexdrive Central</td><td class="muted">Phoenix, AZ</td>
+              <td class="mono">250 kW</td><td class="mono">91%</td>
+              <td><span class="badge badge-online">Online</span></td>
+            </tr>
+            <tr>
+              <td>Solaris Park P2</td><td class="muted">San Jose, CA</td>
+              <td class="mono">120 kW</td><td class="mono">45%</td>
+              <td><span class="badge badge-maint">Maintenance</span></td>
+            </tr>
+            <tr>
+              <td>Cityfleet Depot</td><td class="muted">Seattle, WA</td>
+              <td class="mono">350 kW</td><td class="mono">77%</td>
+              <td><span class="badge badge-charging">Charging</span></td>
+            </tr>
+            <tr>
+              <td>Ampera North</td><td class="muted">Boise, ID</td>
+              <td class="mono">50 kW</td><td class="mono">0%</td>
+              <td><span class="badge badge-offline">Offline</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
