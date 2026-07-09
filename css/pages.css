@@ -1054,16 +1054,43 @@ html.js .project-card.is-filtered { display: none; }
 }
 
 .info-list { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
-.info-item { display: flex; gap: var(--space-2); align-items: flex-start; }
+.info-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin: -10px -12px; /* hover pad without shifting the layout */
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+.info-item:hover {
+  background: var(--color-accent-faint);
+  border-color: rgba(43, 238, 52, 0.3);
+  transform: translateX(4px);
+}
 .info-item svg {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
   margin-top: 3px;
   color: var(--color-accent);
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) ease;
+}
+.info-item:hover svg {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px var(--color-accent-dim));
 }
 .info-item h4 { font-size: 0.9375rem; margin-bottom: 0.15rem; }
-.info-item p { font-size: 0.9375rem; color: var(--color-text-muted); }
+.info-item p {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) ease;
+}
+.info-item:hover p { color: var(--color-text); }
 
 /* Live OpenStreetMap embed, tinted to match the dark theme.
    The grid background shows through if the tiles can't load offline. */
