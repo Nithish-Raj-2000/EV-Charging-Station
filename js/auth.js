@@ -98,10 +98,11 @@
     const alert = form.querySelector(".auth-alert");
     if (!alert) return;
     alert.textContent = message;
+    alert.classList.remove("is-success");
     alert.classList.add("is-visible");
   };
   const hideAlert = (form) => {
-    form.querySelector(".auth-alert")?.classList.remove("is-visible");
+    form.querySelector(".auth-alert")?.classList.remove("is-visible", "is-success");
   };
 
   const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
@@ -124,6 +125,15 @@
   /* ---- Login ---- */
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
+    // Arriving fresh from signup: confirm the account and prompt to sign in
+    if (new URLSearchParams(location.search).get("registered") === "1") {
+      const alert = loginForm.querySelector(".auth-alert");
+      if (alert) {
+        alert.textContent = "Account created! Sign in with your email and password to continue.";
+        alert.classList.add("is-visible", "is-success");
+      }
+    }
+
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       hideAlert(loginForm);
@@ -174,6 +184,7 @@
       const name = document.getElementById("name");
       const email = document.getElementById("email");
       const pass = document.getElementById("password");
+      const confirm = document.getElementById("confirmPassword");
       const consent = document.getElementById("consent");
       let ok = true;
 
@@ -187,6 +198,10 @@
       }
       if (!PASS_RE.test(pass.value)) {
         setFieldError(pass, "Min. 8 characters with at least one letter and one number, no spaces.");
+        ok = false;
+      }
+      if (confirm && confirm.value !== pass.value) {
+        setFieldError(confirm, confirm.value ? "Passwords do not match." : "Please re-enter your password.");
         ok = false;
       }
       if (consent && !consent.checked) {
@@ -209,7 +224,12 @@
       };
       all.push(user);
       writeUsers(all);
-      startSession(user, signupForm.querySelector('button[type="submit"]'));
+
+      // No auto-login: the new account must sign in on the login page
+      const btn = signupForm.querySelector('button[type="submit"]');
+      btn.classList.add("is-loading");
+      btn.textContent = "Account created — go to sign in…";
+      setTimeout(() => { location.href = "login.html?registered=1"; }, 700);
     });
   }
 })();

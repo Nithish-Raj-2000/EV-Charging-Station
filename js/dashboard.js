@@ -213,4 +213,44 @@
       }
     }
   }
+
+  /* ---- Mobile drawer: hamburger opens the sidebar, X closes it ---- */
+  const sidebar = document.querySelector(".dash-sidebar");
+  const drawerToggle = document.querySelector(".dash-nav-toggle");
+  const drawerClose = document.querySelector(".dash-nav-close");
+  if (sidebar && drawerToggle) {
+    const setDrawer = (open) => {
+      sidebar.classList.toggle("is-open", open);
+      drawerToggle.setAttribute("aria-expanded", String(open));
+    };
+    drawerToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("is-open")));
+    if (drawerClose) drawerClose.addEventListener("click", () => setDrawer(false));
+    sidebar.querySelectorAll(".dash-nav a").forEach((a) =>
+      a.addEventListener("click", () => setDrawer(false))
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDrawer(false);
+    });
+  }
+
+  /* ---- Sidebar view switcher: each nav link shows its own section ---- */
+  const views = [...document.querySelectorAll(".dash-view")];
+  const navLinks = [...document.querySelectorAll(".dash-nav a[data-view]")];
+  if (views.length) {
+    const show = (name) => {
+      views.forEach((v) => (v.hidden = v.dataset.view !== name));
+      navLinks.forEach((a) => {
+        const on = a.dataset.view === name;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    document.querySelectorAll("a[data-view]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(link.dataset.view);
+      });
+    });
+  }
 })();

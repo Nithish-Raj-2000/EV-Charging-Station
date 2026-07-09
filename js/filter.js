@@ -107,9 +107,7 @@
     render(list[openIndex]);
   }
 
-  cards.forEach((card) => {
-    card.addEventListener("click", () => open(card));
-  });
+  /* Cards are display-only — clicking no longer opens the lightbox */
 
   closeBtn.addEventListener("click", close);
   prevBtn.addEventListener("click", () => step(-1));

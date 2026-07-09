@@ -31,39 +31,26 @@
       <span>Stack<span class="accent">ly</span></span>
     </a>
 
-    <div class="hud">
-      <span class="hud-corner tl" aria-hidden="true"></span>
-      <span class="hud-corner tr" aria-hidden="true"></span>
-      <span class="hud-corner bl" aria-hidden="true"></span>
-      <span class="hud-corner br" aria-hidden="true"></span>
+    <div class="error-code" data-text="404" aria-hidden="true">404</div>
 
-      <div class="radar" aria-hidden="true">
-        <span class="radar-sweep"></span>
-        <span class="radar-blip"></span>
-        <span class="radar-blip b2"></span>
-      </div>
+    <h1>Sector offline</h1>
 
-      <p class="hud-code glitch" data-text="404" aria-hidden="true">404</p>
-      <h1>Sector offline</h1>
+    <p class="error-msg">This dashboard route doesn&rsquo;t exist or has been decommissioned.
+      Head back to your command center.</p>
 
-      <div class="hud-lines" aria-hidden="true">
-        <p class="hud-line">scanning dashboard sectors&hellip;</p>
-        <p class="hud-line">route not found on the grid map</p>
-        <p class="hud-line">status: 404 &mdash; sector offline<span class="hud-cursor"></span></p>
-      </div>
-
-      <p class="error-msg">This dashboard route doesn&rsquo;t exist or has been decommissioned.
-        Head back to your command center.</p>
-
-      <div class="error-actions">
-        <a href="login.html" class="btn btn-accent js-dash-back">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
-          </svg>
-          Return to Dashboard
-        </a>
-        <a href="index.html" class="btn btn-ghost">Main Site</a>
-      </div>
+    <div class="error-actions">
+      <a href="login.html" class="btn btn-accent js-dash-back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
+        </svg>
+        Return to Dashboard
+      </a>
+      <button type="button" class="btn btn-accent" onclick="history.back()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5m7-7-7 7 7 7"/>
+        </svg>
+        Go Back
+      </button>
     </div>
   </main>
 

@@ -8,7 +8,7 @@ const PHONE_RE = /^\+?[\d\s().-]{6,19}$/;
 
 function isValidPhone(value) {
   const digits = value.replace(/\D/g, "");
-  return PHONE_RE.test(value) && digits.length >= 7 && digits.length <= 15;
+  return PHONE_RE.test(value) && digits.length === 10;
 }
 
 /* ---- Toast ---- */
@@ -61,7 +61,7 @@ function validateInput(input) {
     setError(input, "Please enter a valid name (letters, spaces, and hyphens only).");
     return false;
   } else if (input.type === "tel" && value && !isValidPhone(value)) {
-    setError(input, "Please enter a valid phone number (7–15 digits).");
+    setError(input, "Please enter a valid 10-digit phone number.");
     return false;
   } else if (input.minLength > 0 && value.length < input.minLength) {
     setError(input, `Please enter at least ${input.minLength} characters.`);
@@ -71,6 +71,82 @@ function validateInput(input) {
   setError(input, "");
   return true;
 }
+
+/* ---- Custom dropdowns: swap native selects (whose OS pickers overflow
+   small screens) for an in-page list that drops below the field. The
+   native select stays in the DOM, hidden, holding the form value. ---- */
+document.querySelectorAll(".field select").forEach((select) => {
+  const wrap = document.createElement("div");
+  wrap.className = "custom-select";
+  select.parentNode.insertBefore(wrap, select);
+  wrap.appendChild(select);
+  select.tabIndex = -1;
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "cs-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.innerHTML =
+    '<span class="cs-value"></span>' +
+    '<svg class="cs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const valueEl = trigger.querySelector(".cs-value");
+
+  const list = document.createElement("ul");
+  list.className = "cs-list";
+  list.setAttribute("role", "listbox");
+  list.hidden = true;
+
+  const syncLabel = () => {
+    const opt = select.options[select.selectedIndex];
+    valueEl.textContent = opt ? opt.textContent : "";
+    valueEl.classList.toggle("is-placeholder", !select.value);
+  };
+  const markSelected = () => {
+    [...list.children].forEach((li, i) =>
+      li.classList.toggle("is-selected", i === select.selectedIndex));
+  };
+  const close = () => {
+    list.hidden = true;
+    wrap.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+  };
+  const open = () => {
+    markSelected();
+    list.hidden = false;
+    wrap.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+  };
+
+  [...select.options].forEach((opt, i) => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.textContent = opt.textContent;
+    if (!opt.value) li.classList.add("is-placeholder");
+    li.addEventListener("click", () => {
+      select.selectedIndex = i;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      syncLabel();
+      close();
+    });
+    list.appendChild(li);
+  });
+
+  trigger.addEventListener("click", () => (list.hidden ? open() : close()));
+  document.addEventListener("click", (e) => {
+    if (!wrap.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+
+  wrap.appendChild(trigger);
+  wrap.appendChild(list);
+  syncLabel();
+});
 
 /* ---- Main forms ---- */
 document.querySelectorAll("form[data-validate]").forEach((form) => {
@@ -114,14 +190,39 @@ document.querySelectorAll("form[data-validate]").forEach((form) => {
   const form = document.getElementById("newsletterForm");
   if (!form) return;
 
+  const email = form.querySelector("input[type='email']");
+  const errorEl = document.getElementById("newsletterError");
+
+  function setNewsletterError(message) {
+    email.classList.toggle("is-invalid", Boolean(message));
+    email.setAttribute("aria-invalid", message ? "true" : "false");
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+    }
+  }
+
+  // Clear the error as soon as the address becomes valid while typing
+  email.addEventListener("input", () => {
+    if (email.classList.contains("is-invalid") && EMAIL_RE.test(email.value.trim())) {
+      setNewsletterError("");
+    }
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const email = form.querySelector("input[type='email']");
-    if (!EMAIL_RE.test(email.value.trim())) {
+    const value = email.value.trim();
+    if (!value) {
+      setNewsletterError("Please enter your email address.");
       email.focus();
-      showToast("Please enter a valid email address.");
       return;
     }
+    if (!EMAIL_RE.test(value)) {
+      setNewsletterError("Please enter a valid email address.");
+      email.focus();
+      return;
+    }
+    setNewsletterError("");
     form.reset();
     showToast("Subscribed! Watch your inbox for Stackly news.");
   });

@@ -20,7 +20,10 @@
 <body class="dash-body" data-role="admin">
 
   <aside class="dash-sidebar">
-    <a class="auth-logo dash-logo" href="index.html">
+    <button class="dash-nav-close" type="button" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <a class="auth-logo dash-logo" href="admin-dashboard.html">
       <span class="bolt" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/>
@@ -28,29 +31,30 @@
       </span>
       <span>Stack<span class="accent">ly</span></span>
     </a>
+    <span class="dash-role-tag">Admin</span>
 
     <nav class="dash-nav" aria-label="Dashboard">
-      <a href="#" class="is-active" aria-current="page">
+      <a data-view="overview" href="admin-dashboard.html" class="is-active" aria-current="page">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
         Overview
       </a>
-      <a href="404dash.html">
+      <a data-view="stations">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
         Stations
       </a>
-      <a href="404dash.html">
+      <a data-view="sessions">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
         Sessions
       </a>
-      <a href="404dash.html">
+      <a data-view="energy">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
         Energy
       </a>
-      <a href="404dash.html">
+      <a data-view="billing">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg>
         Billing
       </a>
-      <a href="404dash.html">
+      <a data-view="settings">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.15-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14.1 5l-.35-2.5h-4L9.4 5a7 7 0 0 0-2.4 1.4l-2.35-.95-2 3.46 2 1.55A7 7 0 0 0 4.5 12c0 .47.05.94.15 1.4l-2 1.55 2 3.46 2.35-.95a7 7 0 0 0 2.4 1.4l.35 2.5h4l.35-2.5a7 7 0 0 0 2.4-1.4l2.35.95 2-3.46-2-1.55c.1-.46.15-.93.15-1.4Z"/></svg>
         Settings
       </a>
@@ -70,6 +74,9 @@
 
   <main class="dash-main">
     <header class="dash-topbar">
+      <button class="dash-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <div>
         <h1>Grid <span class="accent">Overview</span></h1>
         <p class="dash-date" data-today></p>
@@ -77,42 +84,43 @@
       <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> ALL SYSTEMS NOMINAL</span>
     </header>
 
+    <div class="dash-view" data-view="overview">
     <section class="stat-grid" aria-label="Network stats">
-      <article class="stat-card">
+      <a class="stat-card" href="404dash.html">
         <span class="stat-delta">+4 this week</span>
         <span class="stat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="10" height="18" rx="2"/><path d="M12 8l-2 3.5h4L12 15M19 8h1.5v3"/></svg>
         </span>
         <div class="value"><span data-count="128">0</span><span class="unit">/132</span></div>
         <p class="label">Stations online</p>
-      </article>
+      </a>
 
-      <article class="stat-card">
+      <a class="stat-card" href="404dash.html">
         <span class="stat-delta">+12%</span>
         <span class="stat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 5 13h5l-1.5 9L19 10h-5.5L13 2Z"/></svg>
         </span>
         <div class="value"><span data-count="87">0</span></div>
         <p class="label">Active sessions</p>
-      </article>
+      </a>
 
-      <article class="stat-card">
+      <a class="stat-card" href="404dash.html">
         <span class="stat-delta">+8%</span>
         <span class="stat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
         </span>
         <div class="value"><span data-count="4.6" data-decimals="1">0</span><span class="unit"> MWh</span></div>
         <p class="label">Energy today</p>
-      </article>
+      </a>
 
-      <article class="stat-card">
+      <a class="stat-card" href="404dash.html">
         <span class="stat-delta">+5%</span>
         <span class="stat-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg>
         </span>
         <div class="value"><span class="unit">$</span><span data-count="12480">0</span></div>
         <p class="label">Revenue today</p>
-      </article>
+      </a>
     </section>
 
     <section class="dash-row">
@@ -186,6 +194,162 @@
         </table>
       </div>
     </section>
+    </div>
+
+    <div class="dash-view" data-view="stations" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>All stations</h2>
+          <span class="hint">132 total &middot; 128 online</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Station</th><th>Location</th><th>Power</th><th>Bays</th><th>Utilization</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Voltura Hub A1</td><td class="muted">Austin, TX</td><td class="mono">350 kW</td><td class="mono">8</td><td class="mono">82%</td><td><span class="badge badge-online">Online</span></td></tr>
+              <tr><td>Gridline Plaza</td><td class="muted">Denver, CO</td><td class="mono">150 kW</td><td class="mono">6</td><td class="mono">64%</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td>Nexdrive Central</td><td class="muted">Phoenix, AZ</td><td class="mono">250 kW</td><td class="mono">10</td><td class="mono">91%</td><td><span class="badge badge-online">Online</span></td></tr>
+              <tr><td>Solaris Park P2</td><td class="muted">San Jose, CA</td><td class="mono">120 kW</td><td class="mono">4</td><td class="mono">45%</td><td><span class="badge badge-maint">Maintenance</span></td></tr>
+              <tr><td>Cityfleet Depot</td><td class="muted">Seattle, WA</td><td class="mono">350 kW</td><td class="mono">12</td><td class="mono">77%</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td>Ampera North</td><td class="muted">Boise, ID</td><td class="mono">50 kW</td><td class="mono">2</td><td class="mono">0%</td><td><span class="badge badge-offline">Offline</span></td></tr>
+              <tr><td>Voltway East</td><td class="muted">Dallas, TX</td><td class="mono">250 kW</td><td class="mono">8</td><td class="mono">58%</td><td><span class="badge badge-online">Online</span></td></tr>
+              <tr><td>Heliport Plaza</td><td class="muted">Miami, FL</td><td class="mono">150 kW</td><td class="mono">6</td><td class="mono">71%</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td>Northgrid Hub</td><td class="muted">Portland, OR</td><td class="mono">350 kW</td><td class="mono">10</td><td class="mono">66%</td><td><span class="badge badge-online">Online</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-view" data-view="sessions" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Live sessions</h2>
+          <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> 87 ACTIVE</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Session</th><th>Station</th><th>Bay</th><th>Power</th><th>Energy</th><th>Elapsed</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">#84213</td><td>Voltura Hub A1</td><td class="mono">2</td><td class="mono">347 kW</td><td class="mono">18.4 kWh</td><td class="mono">04:12</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td class="mono">#84211</td><td>Nexdrive Central</td><td class="mono">7</td><td class="mono">243 kW</td><td class="mono">36.9 kWh</td><td class="mono">11:05</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td class="mono">#84208</td><td>Gridline Plaza</td><td class="mono">1</td><td class="mono">96 kW</td><td class="mono">41.2 kWh</td><td class="mono">26:44</td><td><span class="badge badge-online">Finishing</span></td></tr>
+              <tr><td class="mono">#84205</td><td>Cityfleet Depot</td><td class="mono">9</td><td class="mono">310 kW</td><td class="mono">52.7 kWh</td><td class="mono">14:20</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td class="mono">#84202</td><td>Heliport Plaza</td><td class="mono">4</td><td class="mono">128 kW</td><td class="mono">22.8 kWh</td><td class="mono">18:37</td><td><span class="badge badge-charging">Charging</span></td></tr>
+              <tr><td class="mono">#84199</td><td>Voltway East</td><td class="mono">3</td><td class="mono">0 kW</td><td class="mono">48.0 kWh</td><td class="mono">39:58</td><td><span class="badge badge-online">Complete</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-view" data-view="energy" hidden>
+      <section class="stat-grid" aria-label="Energy stats">
+        <article class="stat-card">
+          <div class="value">4.6<span class="unit"> MWh</span></div>
+          <p class="label">Delivered today</p>
+        </article>
+        <article class="stat-card">
+          <div class="value">112<span class="unit"> kW</span></div>
+          <p class="label">Peak load (17:40)</p>
+        </article>
+        <article class="stat-card">
+          <div class="value">38<span class="unit">%</span></div>
+          <p class="label">Solar share</p>
+        </article>
+        <article class="stat-card">
+          <div class="value">96.2<span class="unit">%</span></div>
+          <p class="label">Grid efficiency</p>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Energy by station — today</h2>
+          <span class="hint">kWh delivered</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Station</th><th>Energy</th><th>Sessions</th><th>Avg. session</th><th>Solar offset</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nexdrive Central</td><td class="mono">1,240 kWh</td><td class="mono">42</td><td class="mono">29.5 kWh</td><td class="mono">31%</td></tr>
+              <tr><td>Voltura Hub A1</td><td class="mono">1,105 kWh</td><td class="mono">36</td><td class="mono">30.7 kWh</td><td class="mono">22%</td></tr>
+              <tr><td>Cityfleet Depot</td><td class="mono">980 kWh</td><td class="mono">25</td><td class="mono">39.2 kWh</td><td class="mono">18%</td></tr>
+              <tr><td>Solaris Park P2</td><td class="mono">640 kWh</td><td class="mono">28</td><td class="mono">22.9 kWh</td><td class="mono">74%</td></tr>
+              <tr><td>Gridline Plaza</td><td class="mono">635 kWh</td><td class="mono">31</td><td class="mono">20.5 kWh</td><td class="mono">40%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-view" data-view="billing" hidden>
+      <section class="stat-grid" aria-label="Billing stats">
+        <article class="stat-card">
+          <div class="value"><span class="unit">$</span>12,480</div>
+          <p class="label">Revenue today</p>
+        </article>
+        <article class="stat-card">
+          <div class="value"><span class="unit">$</span>284,900</div>
+          <p class="label">Month to date</p>
+        </article>
+        <article class="stat-card">
+          <div class="value"><span class="unit">$</span>8.40</div>
+          <p class="label">Avg. per session</p>
+        </article>
+        <article class="stat-card">
+          <div class="value"><span class="unit">$</span>3,120</div>
+          <p class="label">Outstanding</p>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Recent invoices</h2>
+          <span class="hint">fleet &amp; site partners</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Invoice</th><th>Client</th><th>Period</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">INV-2039</td><td>Cityfleet Logistics</td><td class="muted">Jun 2026</td><td class="mono">$18,240</td><td><span class="badge badge-online">Paid</span></td></tr>
+              <tr><td class="mono">INV-2038</td><td>Heliport Retail Group</td><td class="muted">Jun 2026</td><td class="mono">$9,860</td><td><span class="badge badge-online">Paid</span></td></tr>
+              <tr><td class="mono">INV-2037</td><td>Solaris Municipal</td><td class="muted">Jun 2026</td><td class="mono">$6,410</td><td><span class="badge badge-maint">Due Jul 15</span></td></tr>
+              <tr><td class="mono">INV-2036</td><td>Voltway Properties</td><td class="muted">May 2026</td><td class="mono">$11,300</td><td><span class="badge badge-online">Paid</span></td></tr>
+              <tr><td class="mono">INV-2035</td><td>Ampera Co-op</td><td class="muted">May 2026</td><td class="mono">$3,120</td><td><span class="badge badge-offline">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-view" data-view="settings" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Network settings</h2>
+          <span class="hint">demo — read only</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <tbody>
+              <tr><td>Network name</td><td class="muted">Stackly Grid EU-West</td></tr>
+              <tr><td>Default tariff</td><td class="muted">$0.31 / kWh</td></tr>
+              <tr><td>Peak-hour surcharge</td><td class="muted">+12% (17:00&ndash;21:00)</td></tr>
+              <tr><td>Cabinet temperature alert</td><td class="muted">55 &deg;C</td></tr>
+              <tr><td>Firmware channel</td><td class="muted">Stable 4.2.x</td></tr>
+              <tr><td>Two-factor for admins</td><td><span class="badge badge-online">Enabled</span></td></tr>
+              <tr><td>Maintenance window</td><td class="muted">Tuesdays 02:00&ndash;04:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
 </body>

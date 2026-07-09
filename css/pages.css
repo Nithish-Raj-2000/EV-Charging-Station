@@ -778,6 +778,7 @@
   display: block;
   width: 100%;
   padding: 0;
+  cursor: default; /* display-only: clicking no longer opens the lightbox */
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1082,7 +1083,9 @@ html.js .project-card.is-filtered { display: none; }
 .map-embed iframe {
   display: block;
   width: 100%;
-  height: 100%;
+  /* Oversize past the container so OSM's bottom attribution bar is
+     clipped by the wrapper's overflow: hidden */
+  height: calc(100% + 48px);
   border: 0;
   filter: invert(0.9) hue-rotate(180deg) saturate(0.55) brightness(1.05) contrast(0.92);
 }
@@ -1502,3 +1505,11 @@ html.js .project-card.is-filtered { display: none; }
 .accordion-item:hover .accordion-trigger { color: var(--color-accent); }
 .accordion-chevron { transition: transform 0.3s var(--ease-out), color 0.25s ease; }
 .accordion-item:hover .accordion-chevron { color: var(--color-accent); }
+
+/* ==================== Home hero: mobile scene cleanup ==================== */
+/* On phones the floating battery HUD collapses onto the card — hide it,
+   keep the car + Fast Charging card. (Placed at end of file so it wins
+   the cascade over the base .ev-battery rule above.) */
+@media (max-width: 599px) {
+  .ev-battery { display: none; }
+}
