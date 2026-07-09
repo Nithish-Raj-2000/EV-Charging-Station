@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <script src="js/include.js" defer></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/hover.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/particles.js" defer></script>
   <script src="js/tilt.js" defer></script>
@@ -300,30 +301,45 @@
         </div>
 
         <div class="grid grid-3" data-reveal-group>
-          <article class="card" data-reveal>
+          <article class="card card-feature" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
             </span>
             <h3>Ultra-Fast DC</h3>
             <p>Up to 350 kW of liquid-cooled DC power — add 300 km of range in under 15 minutes.</p>
+            <ul class="mini-list">
+              <li>Liquid-cooled CCS2 cables</li>
+              <li>Smart load sharing across stalls</li>
+              <li>Plug &amp; Charge (ISO 15118)</li>
+            </ul>
             <a href="solutions.html" class="card-link">Learn more <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card card-feature" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
             </span>
             <h3>Smart App Control</h3>
             <p>Schedule off-peak charging, track live sessions, and split billing — all from one app.</p>
+            <ul class="mini-list">
+              <li>Off-peak tariff scheduling</li>
+              <li>Live session stats &amp; auto-receipts</li>
+              <li>Shared access with split billing</li>
+            </ul>
             <a href="services.html" class="card-link">Learn more <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card card-feature" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
             </span>
             <h3>Solar-Ready</h3>
             <p>Native PV and battery integration turns every canopy into a self-powered energy hub.</p>
+            <ul class="mini-list">
+              <li>Native PV &amp; battery storage input</li>
+              <li>Excess-solar charging mode</li>
+              <li>Grid buyback &amp; V2G ready</li>
+            </ul>
             <a href="solutions.html" class="card-link">Learn more <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
@@ -336,6 +352,8 @@
         <div class="section-head is-centered" data-reveal>
           <span class="eyebrow">How it works</span>
           <h2>Four steps to full</h2>
+          <p>No memberships to decode, no cables to untangle. A session takes seconds to start
+            and ends itself — the slowest part of your stop is the coffee.</p>
         </div>
 
         <div class="steps" data-reveal>
@@ -361,6 +379,12 @@
             <p>Auto-stop, auto-receipt. Unplug and take the fast lane.</p>
           </div>
         </div>
+
+        <div class="steps-note" data-reveal>
+          <span><strong>~18 min</strong> average DC session to 80%</span>
+          <span><strong>ISO 15118</strong> Plug &amp; Charge on every port</span>
+          <span><strong>24/7</strong> human support from the station screen</span>
+        </div>
       </div>
     </section>
 
@@ -374,7 +398,7 @@
 
         <div class="spotlight-row" data-reveal>
           <div class="spotlight-media">
-            <div class="ph ph-a"><img class="ph-img" src="assets/img/home-wallbox.svg" alt="Stackly Home S1 wallbox charging a car in a garage"><span class="ph-label">Stackly Home S1</span></div>
+            <div class="ph ph-a"><img class="ph-img" src="assets/img/home-wallbox.webp" alt="Stackly Home S1 wallbox charging a car in a garage"><span class="ph-label">Stackly Home S1</span></div>
           </div>
           <div class="spotlight-copy">
             <span class="eyebrow">For homes</span>
@@ -386,12 +410,23 @@
               <span class="chip">Type 2</span>
               <span class="chip">Wall-mount</span>
             </div>
+            <ul class="mini-list">
+              <li>Certified install in under 3 hours</li>
+              <li>Dynamic load balancing &amp; PEN-fault protection built in</li>
+              <li>Wi-Fi, Ethernet &amp; 4G — schedules keep running offline</li>
+            </ul>
+            <div class="spotlight-stats">
+              <div class="spot-stat"><strong>~3 h</strong><span>typical install</span></div>
+              <div class="spot-stat"><strong>7.5 m</strong><span>cable reach</span></div>
+              <div class="spot-stat"><strong>&lt;30 dB</strong><span>whisper quiet</span></div>
+            </div>
+            <a href="solutions.html" class="card-link">Explore Home S1 <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
 
         <div class="spotlight-row" data-reveal>
           <div class="spotlight-media">
-            <div class="ph ph-b"><img class="ph-img" src="assets/img/business-plaza.svg" alt="Stackly Pro DC90 chargers at an office plaza"><span class="ph-label">Stackly Pro DC90</span></div>
+            <div class="ph ph-b"><img class="ph-img" src="assets/img/business-plaza.webp" alt="Stackly Pro DC90 chargers at an office plaza"><span class="ph-label">Stackly Pro DC90</span></div>
           </div>
           <div class="spotlight-copy">
             <span class="eyebrow">For business</span>
@@ -403,12 +438,23 @@
               <span class="chip">CCS2 &middot; CHAdeMO</span>
               <span class="chip">Pedestal</span>
             </div>
+            <ul class="mini-list">
+              <li>Dual ports charge two vehicles at once</li>
+              <li>OCPP 2.0.1 — plugs into any back office</li>
+              <li>Remote-monitored with 99.98% uptime SLA</li>
+            </ul>
+            <div class="spotlight-stats">
+              <div class="spot-stat"><strong>2&times;</strong><span>vehicles per unit</span></div>
+              <div class="spot-stat"><strong>~35 min</strong><span>10 &rarr; 80%</span></div>
+              <div class="spot-stat"><strong>IP54</strong><span>all-weather rated</span></div>
+            </div>
+            <a href="solutions.html" class="card-link">Explore Pro DC90 <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
 
         <div class="spotlight-row" data-reveal>
           <div class="spotlight-media">
-            <div class="ph ph-c"><img class="ph-img" src="assets/img/highway-ultra.svg" alt="Stackly Ultra 350 highway charging canopy"><span class="ph-label">Stackly Ultra 350</span></div>
+            <div class="ph ph-c"><img class="ph-img" src="assets/img/highway-ultra.webp" alt="Stackly Ultra 350 highway charging canopy"><span class="ph-label">Stackly Ultra 350</span></div>
           </div>
           <div class="spotlight-copy">
             <span class="eyebrow">For highways</span>
@@ -420,6 +466,17 @@
               <span class="chip">CCS2</span>
               <span class="chip">Freestanding</span>
             </div>
+            <ul class="mini-list">
+              <li>Adds up to 300 km of range in 15 minutes</li>
+              <li>Liquid-cooled cables stay light and easy to handle</li>
+              <li>Canopy, battery buffer &amp; solar options for any site</li>
+            </ul>
+            <div class="spotlight-stats">
+              <div class="spot-stat"><strong>350 kW</strong><span>peak output</span></div>
+              <div class="spot-stat"><strong>~12 min</strong><span>10 &rarr; 80%</span></div>
+              <div class="spot-stat"><strong>99.98%</strong><span>network uptime</span></div>
+            </div>
+            <a href="solutions.html" class="card-link">Explore Ultra 350 <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -440,6 +497,10 @@
           <div class="stat-value"><span data-count="140">0</span></div>
           <div class="stat-label">Cities covered and counting</div>
         </div>
+        <div class="stat-big" data-reveal>
+          <div class="stat-value"><span data-count="2.4" data-decimals="1">0</span><span class="unit">M+</span></div>
+          <div class="stat-label">Charging sessions completed</div>
+        </div>
       </div>
     </section>
 
@@ -449,30 +510,64 @@
         <div class="section-head is-centered" data-reveal>
           <span class="eyebrow">Testimonials</span>
           <h2>Drivers and operators agree</h2>
+          <p>Rated <strong>4.9/5</strong> by drivers across 12,000+ ports — here is what a few of them say.</p>
         </div>
 
         <div class="slider" data-slider data-reveal>
           <div class="slider-track">
             <div class="slide">
               <div class="testimonial">
+                <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <blockquote>We swapped our depot to Stackly Pro units and cut overnight charging costs by a third. The uptime is simply not something we think about anymore.</blockquote>
                 <cite><strong>Priya Raman</strong> Fleet Director, Cityfleet Logistics</cite>
               </div>
             </div>
             <div class="slide">
               <div class="testimonial">
+                <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <blockquote>The Ultra 350 sites feel like the future — pull in, plug in, coffee, gone. Our customers plan trips around them.</blockquote>
                 <cite><strong>Marco Ellis</strong> Head of Charging, Nexdrive</cite>
               </div>
             </div>
             <div class="slide">
               <div class="testimonial">
+                <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                 <blockquote>Installation was a single afternoon and the app just works. Charging at home finally feels premium instead of like an appliance.</blockquote>
                 <cite><strong>Hana Suzuki</strong> Home S1 owner, Osaka</cite>
               </div>
             </div>
+            <div class="slide">
+              <div class="testimonial">
+                <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>The solar canopy pays for itself — daytime charging runs almost entirely on our own roof, and dwell time in the park is up 22%.</blockquote>
+                <cite><strong>Elena Voss</strong> Property Director, Solaris Park</cite>
+              </div>
+            </div>
           </div>
           <div class="slider-dots" role="group" aria-label="Choose testimonial"></div>
+        </div>
+
+        <div class="review-strip" data-reveal-group>
+          <div class="review-chip" data-reveal>
+            <span class="review-score">4.9</span>
+            <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Driver app rating</p>
+          </div>
+          <div class="review-chip" data-reveal>
+            <span class="review-score">4.8</span>
+            <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Google reviews, 8,200+ sites</p>
+          </div>
+          <div class="review-chip" data-reveal>
+            <span class="review-score">72</span>
+            <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Fleet operator NPS</p>
+          </div>
+          <div class="review-chip" data-reveal>
+            <span class="review-score">96%</span>
+            <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Would recommend to a friend</p>
+          </div>
         </div>
       </div>
     </section>
@@ -484,6 +579,11 @@
           <h2>Ready to electrify your journey?</h2>
           <p>Tell us about your site — home garage or highway plaza — and get a tailored proposal within 48 hours.</p>
           <a href="contact.html" class="btn btn-accent">Get a Quote</a>
+          <div class="cta-meta">
+            <span>48-hour proposal</span>
+            <span>Certified installation partners</span>
+            <span>5-year hardware warranty</span>
+          </div>
         </div>
       </div>
     </section>

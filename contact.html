@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <script src="js/include.js" defer></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/hover.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/forms.js" defer></script>
 </head>
@@ -26,7 +27,7 @@
 
     <!-- ==================== Page hero ==================== -->
     <section class="page-hero">
-      <img class="page-hero-art" src="assets/img/hero-stations.svg" alt="" aria-hidden="true">
+      <img class="page-hero-art" src="assets/img/solar-canopy.webp" alt="" aria-hidden="true">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
@@ -36,6 +37,20 @@
         <h1>Let's get you charging</h1>
         <p class="lede">Tell us about your project — a driveway, a depot, or a highway plaza — and
           we'll reply with a tailored proposal within 48 hours.</p>
+        <div class="chip-row hero-chips">
+          <span class="chip">48-h proposal</span>
+          <span class="chip">Berlin HQ</span>
+          <span class="chip">24/7 hotline</span>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact"><strong>&lt;1 day</strong><span>first reply, guaranteed</span></div>
+          <div class="hero-fact"><strong>48 h</strong><span>tailored proposal</span></div>
+          <div class="hero-fact"><strong>0</strong><span>newsletters unless you ask</span></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#main" class="btn btn-accent">Start the Form</a>
+          <a href="mailto:hello@stackly.example" class="btn btn-ghost">Email Us Instead</a>
+        </div>
       </div>
     </section>
 
@@ -99,6 +114,10 @@
             Send message
           </button>
           <p class="form-note">We respond within one business day. No newsletters unless you ask.</p>
+          <p class="contact-mini-cta">
+            Prefer email? Write to <a href="mailto:hello@stackly.example">hello@stackly.example</a>
+            — a human reads every message.
+          </p>
         </form>
 
         <aside class="info-card" data-reveal>
@@ -135,18 +154,13 @@
             </div>
           </div>
 
-          <div class="map-placeholder" role="img" aria-label="Map placeholder showing Stackly headquarters location in Berlin">
-            <span class="map-pin" aria-hidden="true"></span>
-            <span class="map-note">Interactive map coming soon</span>
+          <div class="map-embed">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=13.3736%2C52.5186%2C13.4136%2C52.5316&amp;layer=mapnik&amp;marker=52.5251%2C13.3936"
+                    title="Map showing Stackly headquarters — 42 Voltaic Avenue, Berlin"
+                    loading="lazy"></iframe>
+            <span class="map-badge">Stackly HQ &middot; Berlin 10115</span>
           </div>
         </aside>
-      </div>
-
-      <div class="container">
-        <p class="contact-mini-cta" data-reveal>
-          Prefer email? Write to <a href="mailto:hello@stackly.example">hello@stackly.example</a>
-          — a human reads every message.
-        </p>
       </div>
     </section>
 

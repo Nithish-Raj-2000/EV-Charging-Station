@@ -60,7 +60,7 @@
   padding: 0.4em 0.2em;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   transition: color var(--dur-fast) ease;
 }
 .site-nav a::after {
@@ -76,7 +76,7 @@
   transform-origin: left;
   transition: transform var(--dur-fast) var(--ease-out);
 }
-.site-nav a:hover { color: var(--color-text); }
+.site-nav a:hover { color: var(--color-accent); }
 .site-nav a:hover::after,
 .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
 .site-nav a[aria-current="page"] { color: var(--color-text); }
@@ -545,12 +545,19 @@
 
 .page-hero {
   position: relative;
-  padding: calc(76px + var(--space-8)) 0 var(--space-8);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(76px + var(--space-6)) 0 var(--space-6);
   background:
     radial-gradient(ellipse 60% 80% at 70% 0%, var(--color-accent-faint), transparent 60%),
     var(--color-bg-deep);
   border-bottom: 1px solid var(--color-line);
   overflow: hidden;
+}
+@media (max-width: 899px) {
+  .page-hero { min-height: auto; }
 }
 .page-hero::before {
   content: "";
@@ -564,22 +571,27 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, black 20%, transparent 75%);
   pointer-events: none;
 }
-/* Animated charging-station scene behind inner-page heroes */
+/* Charging-station photo behind inner-page heroes */
 .page-hero-art {
   position: absolute;
   right: 0;
   bottom: 0;
   height: 100%;
-  width: min(820px, 62%);
+  width: min(880px, 66%);
   object-fit: cover;
-  object-position: right bottom;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
-  mask-image: linear-gradient(90deg, transparent, #000 38%);
+  object-position: right center;
+  opacity: 0.72;
+  filter: brightness(1.12) saturate(1.05);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%),
+    linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.25));
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 42%),
+    linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.25));
+  mask-composite: intersect;
   pointer-events: none;
 }
 @media (max-width: 899px) {
-  .page-hero-art { width: 100%; opacity: 0.3; }
+  .page-hero-art { width: 100%; opacity: 0.45; }
 }
 
 .page-hero .container { position: relative; }
@@ -608,7 +620,7 @@
 .site-footer {
   position: relative;
   background: var(--color-bg-deep);
-  margin-top: var(--space-12);
+  margin-top: var(--space-6);
 }
 .site-footer::before {
   content: "";
@@ -838,10 +850,11 @@
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(180deg, rgba(8, 10, 8, 0) 55%, rgba(8, 10, 8, 0.72) 100%),
     linear-gradient(var(--color-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.5;
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  opacity: 0.85;
 }
 .ph-a { background: linear-gradient(135deg, #16321a 0%, #0f1a10 60%, #0c0c0c 100%); }
 .ph-b { background: linear-gradient(160deg, #12262e 0%, #101a14 55%, #0c0c0c 100%); }
@@ -861,16 +874,16 @@
 
 /* Project tiles pick their scene by category */
 .project-card[data-category="highway"] .ph {
-  background: url("../assets/img/highway-ultra.svg") center / cover no-repeat;
+  background: url("../assets/img/highway-ultra.webp") center / cover no-repeat;
 }
 .project-card[data-category="commercial"] .ph {
-  background: url("../assets/img/business-plaza.svg") center / cover no-repeat;
+  background: url("../assets/img/business-plaza.webp") center / cover no-repeat;
 }
 .project-card[data-category="residential"] .ph {
-  background: url("../assets/img/home-wallbox.svg") center / cover no-repeat;
+  background: url("../assets/img/home-wallbox.webp") center / cover no-repeat;
 }
 .project-card[data-category="solar"] .ph {
-  background: url("../assets/img/solar-canopy.svg") center / cover no-repeat;
+  background: url("../assets/img/solar-canopy.webp") center / cover no-repeat;
 }
 
 .ph-label {
@@ -879,7 +892,171 @@
   z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
+
+
+/* ==================== Interactive hover system ==================== */
+
+/* Buttons: lift + glow ring; ghost buttons fill up from the bottom */
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn-accent:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 0 3px rgba(43, 238, 52, 0.22),
+    0 12px 32px rgba(43, 238, 52, 0.28);
+}
+.btn-ghost {
+  background-image: linear-gradient(0deg, var(--color-accent-faint), var(--color-accent-faint));
+  background-repeat: no-repeat;
+  background-size: 100% 0%;
+  background-position: 0 100%;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background-size 0.35s var(--ease-out);
+}
+.btn-ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-size: 100% 100%;
+}
+
+/* Cards: cursor-tracked spotlight — js/hover.js feeds --mx / --my */
+.card, .review-chip, .testimonial, .panel, .stat-card,
+.auth-card, .product-card, .project-card, .cta-banner {
+  position: relative;
+}
+.card::after, .review-chip::after, .testimonial::after, .panel::after,
+.stat-card::after, .auth-card::after, .product-card::after,
+.project-card::after, .cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(43, 238, 52, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.card:hover::after, .review-chip:hover::after, .testimonial:hover::after,
+.panel:hover::after, .stat-card:hover::after, .auth-card:hover::after,
+.product-card:hover::after, .project-card:hover::after,
+.cta-banner:hover::after {
+  opacity: 1;
+}
+
+/* ==================== Photo frame hover (zoom + glass shine) ==================== */
+
+.ph-img { transition: transform 0.8s var(--ease-out), filter 0.5s ease; }
+.ph:hover .ph-img { transform: scale(1.07); filter: saturate(1.12) brightness(1.05); }
+
+/* Diagonal light reflection sweeping across the photo */
+.ph::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -80%;
+  width: 45%;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.75s var(--ease-out);
+  pointer-events: none;
+}
+.ph:hover::before { left: 135%; }
+
+.ph-label { transition: color 0.3s ease, letter-spacing 0.3s var(--ease-out); }
+.ph:hover .ph-label { color: var(--color-accent); letter-spacing: 0.12em; }
+
+/* ==================== Inner hero meta content ==================== */
+
+.page-hero .hero-chips { margin-top: var(--space-3); }
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  max-width: 560px;
+}
+.hero-fact strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.hero-fact span { font-size: 0.82rem; color: var(--color-text-muted); }
+.hero-fact { transition: transform var(--dur-fast) var(--ease-out); }
+.hero-fact:hover { transform: translateY(-3px); }
+
+.page-hero .hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+
+/* ==================== Inner hero: chip + fact hovers ==================== */
+
+/* Chips invert to a solid accent pill */
+.hero-chips .chip {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.3s ease;
+}
+.hero-chips .chip:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-deep);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43, 238, 52, 0.3);
+}
+
+/* Facts light a side beam and indent toward it */
+.hero-fact {
+  position: relative;
+  transition: padding-left 0.3s var(--ease-out);
+}
+.hero-fact::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent-dim);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero-fact:hover {
+  padding-left: 0.85rem;
+  transform: none;
+}
+.hero-fact:hover::before { transform: scaleY(1); }
+.hero-fact strong { transition: text-shadow 0.3s ease; }
+.hero-fact:hover strong { text-shadow: 0 0 18px var(--color-accent-dim); }
+.hero-fact span { transition: color 0.3s ease; }
+.hero-fact:hover span { color: var(--color-text); }

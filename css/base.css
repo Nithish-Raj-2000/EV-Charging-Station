@@ -90,8 +90,16 @@ p { max-width: 65ch; }
   margin-inline: auto;
 }
 
-.section { padding-block: var(--space-12); }
-.section-tight { padding-block: var(--space-8); }
+.section { padding-block: var(--space-8); }
+.section-tight { padding-block: var(--space-6); }
+
+/* Collapse the stacked padding between neighbouring sections */
+.section + .section,
+.section + .section-tight,
+.section-tight + .section,
+.section-tight + .section-tight { padding-top: var(--space-4); }
+.page-hero + .section,
+.page-hero + .section-tight { padding-top: var(--space-6); }
 
 .section-head {
   max-width: 640px;
@@ -116,7 +124,7 @@ p { max-width: 65ch; }
 }
 @media (max-width: 899px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .section { padding-block: var(--space-8); }
+  .section { padding-block: var(--space-6); }
 }
 
 /* ---- Accessibility ---- */

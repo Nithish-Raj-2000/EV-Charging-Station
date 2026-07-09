@@ -25,7 +25,7 @@ const HEADER_HTML = `
       <a href="contact.html">Contact</a>
     </nav>
 
-    <a href="login.html" class="btn btn-ghost header-cta">Login</a>
+    <a href="login.html" class="btn btn-accent header-cta">Login</a>
     <a href="contact.html" class="btn btn-accent header-cta">Get a Quote</a>
 
     <button class="nav-toggle" id="navToggle" type="button"

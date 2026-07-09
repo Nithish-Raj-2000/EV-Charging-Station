@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <script src="js/include.js" defer></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/hover.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/tabs.js" defer></script>
   <script src="js/forms.js" defer></script>
@@ -27,7 +28,7 @@
 
     <!-- ==================== Page hero ==================== -->
     <section class="page-hero">
-      <img class="page-hero-art" src="assets/img/hero-stations.svg" alt="" aria-hidden="true">
+      <img class="page-hero-art" src="assets/img/fleet-depot.webp" alt="" aria-hidden="true">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
@@ -37,6 +38,20 @@
         <h1>Service that never idles</h1>
         <p class="lede">From the first site survey to the ten-thousandth software update — every
           Stackly port is backed by people and telemetry around the clock.</p>
+        <div class="chip-row hero-chips">
+          <span class="chip">Installation</span>
+          <span class="chip">Maintenance</span>
+          <span class="chip">24/7 Support</span>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact"><strong>24/7</strong><span>human support hotline</span></div>
+          <div class="hero-fact"><strong>4 h</strong><span>priority response SLA</span></div>
+          <div class="hero-fact"><strong>5 yr</strong><span>hardware warranty</span></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="contact.html" class="btn btn-accent">Talk to Support</a>
+          <a href="projects.html" class="btn btn-ghost">See Our Work</a>
+        </div>
       </div>
     </section>
 
@@ -49,42 +64,42 @@
         </div>
 
         <div class="grid grid-3" data-reveal-group>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.9 2.9-2.1-2.1 2.9-2.9z"/></svg>
             </span>
             <h3>Installation</h3>
             <p>Certified electricians, permits handled, and a commissioning test on every port before we hand over the keys.</p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></svg>
             </span>
             <h3>Maintenance Plans</h3>
             <p>Preventive inspections, cable and filter swaps, and remote diagnostics that fix most issues before you notice them.</p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="7" rx="1.5"/><rect x="18" y="13" width="4" height="7" rx="1.5"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></svg>
             </span>
             <h3>24/7 Support</h3>
             <p>Humans on the line at 3 a.m. — plus in-app chat and a driver hotline printed on every stall.</p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="13" height="10" rx="2"/><path d="M15 10h4l3 3v4h-3"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></svg>
             </span>
             <h3>Fleet Management</h3>
             <p>Departure scheduling, load caps, and per-driver billing managed for you by our network operations team.</p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5-2 8-6.5 8-12V5l-8-3-8 3v5c0 5.5 3 10 8 12z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
             <h3>5-Year Warranty</h3>
             <p>Every charger, every tier. Parts, labor, and a loaner unit if a repair ever takes more than 48 hours.</p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card card-service" data-reveal>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v5h-5"/></svg>
             </span>
@@ -172,7 +187,16 @@
           <h2>Questions, answered</h2>
         </div>
 
-        <div class="accordion" data-accordion data-reveal style="max-width: 760px; margin-inline: auto;">
+        <div class="faq-layout">
+          <div class="faq-media" data-reveal>
+            <div class="ph faq-photo">
+              <img class="ph-img" src="assets/img/business-plaza.webp"
+                   alt="Close-up of a Stackly charging connector plugged into an EV">
+              <span class="ph-label">Stackly Support &middot; 24/7</span>
+            </div>
+          </div>
+
+          <div class="accordion" data-accordion data-reveal>
           <div class="accordion-item is-open">
             <h3 style="font-size: inherit;">
               <button class="accordion-trigger" type="button" aria-expanded="true">
@@ -270,57 +294,11 @@
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== Support form ==================== -->
-    <section class="section section-tight">
-      <div class="container" style="max-width: 720px;">
-        <div class="section-head is-centered" data-reveal>
-          <span class="eyebrow">Still stuck?</span>
-          <h2>Talk to support</h2>
-          <p>Describe the issue and an engineer will get back to you within one business day.</p>
-        </div>
-
-        <form class="contact-form-card form-grid" data-validate novalidate data-reveal>
-          <div class="grid grid-2">
-            <div class="field">
-              <label for="supportName">Full name</label>
-              <input type="text" id="supportName" name="name" required autocomplete="name">
-              <span class="field-error" role="alert"></span>
-            </div>
-            <div class="field">
-              <label for="supportEmail">Email</label>
-              <input type="email" id="supportEmail" name="email" required autocomplete="email">
-              <span class="field-error" role="alert"></span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="supportTopic">Topic</label>
-            <select id="supportTopic" name="topic" required>
-              <option value="">Choose a topic&hellip;</option>
-              <option>Installation question</option>
-              <option>Charger fault or error code</option>
-              <option>App &amp; account</option>
-              <option>Billing</option>
-              <option>Something else</option>
-            </select>
-            <span class="field-error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="supportMessage">Message</label>
-            <textarea id="supportMessage" name="message" minlength="20" required
-              placeholder="Include your charger model and, if relevant, the error code on screen."></textarea>
-            <span class="field-error" role="alert"></span>
-          </div>
-          <button type="submit" class="btn btn-accent">
-            <span class="spinner" aria-hidden="true"></span>
-            Send to support
-          </button>
-        </form>
-      </div>
-    </section>
 
   </main>
 
