@@ -332,6 +332,30 @@
   font-size: 0.875rem;
 }
 .auth-alert.is-visible { display: block; }
+
+/* Login / Sign-up switch at the top of the auth card */
+.auth-mode-toggle {
+  display: flex;
+  width: fit-content;
+  margin-bottom: var(--space-3);
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: rgba(10, 14, 10, 0.6);
+}
+.auth-mode-toggle a {
+  padding: 0.45em 1.6em;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.auth-mode-toggle a:hover { color: var(--color-text); }
+.auth-mode-toggle a.is-current {
+  background: var(--color-accent);
+  color: var(--color-bg-deep);
+}
 .auth-alert.is-success {
   border-color: rgba(43, 238, 52, 0.4);
   background: rgba(43, 238, 52, 0.08);

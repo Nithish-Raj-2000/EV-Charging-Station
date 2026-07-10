@@ -527,6 +527,20 @@ a[data-view] { cursor: pointer; }
 /* ==================== Mobile / tablet layout ====================
    Kept at the end of the file so these rules win the cascade. */
 
+/* Log out reads as an exit action — red, not another green CTA */
+.js-logout {
+  border-color: #c02b2b;
+  color: #ffffff;
+  background: #c02b2b;
+  background-image: none;
+}
+.js-logout:hover {
+  border-color: #d83535;
+  color: #ffffff;
+  background: #d83535;
+  box-shadow: 0 0 20px rgba(216, 53, 53, 0.35);
+}
+
 /* Hamburger + close controls (mobile drawer only) */
 .dash-nav-toggle,
 .dash-nav-close { display: none; }

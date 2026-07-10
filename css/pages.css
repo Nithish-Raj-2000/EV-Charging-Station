@@ -89,7 +89,40 @@
   font-size: var(--text-caption);
   color: var(--color-text-muted);
   margin-top: 0.2rem;
+  transition: color var(--dur-fast) ease;
 }
+
+/* Hero stat hover: number charges up green, energy line sweeps in below */
+.hero-stat {
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.hero-stat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
+}
+.hero-stat:hover { transform: translateY(-3px); }
+.hero-stat:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+.hero-stat .stat-value {
+  transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease;
+}
+.hero-stat:hover .stat-value {
+  color: var(--color-accent);
+  text-shadow: 0 0 18px var(--color-accent-dim);
+}
+.hero-stat:hover .stat-label { color: var(--color-text); }
 
 /* --- Animated 3D EV charging scene (tilt target) --- */
 

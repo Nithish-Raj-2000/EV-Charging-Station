@@ -222,6 +222,7 @@
     const setDrawer = (open) => {
       sidebar.classList.toggle("is-open", open);
       drawerToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-locked", open); // freeze page scroll
     };
     drawerToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("is-open")));
     if (drawerClose) drawerClose.addEventListener("click", () => setDrawer(false));
