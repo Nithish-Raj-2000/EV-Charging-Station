@@ -586,11 +586,22 @@ a[data-view] { cursor: pointer; }
     position: fixed;
     inset: 0 auto 0 0;
     width: min(290px, 84vw);
+    /* dvh tracks the real visible height under mobile URL bars —
+       with plain 100vh the logout block hangs off-screen */
     height: 100vh;
+    height: 100dvh;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
     z-index: 80;
-    overflow-y: auto;
+    overflow: hidden; /* logo header + footer stay pinned */
     transform: translateX(-105%);
     transition: transform 0.32s var(--ease-out);
+  }
+
+  /* Only the nav list scrolls inside the drawer */
+  .dash-sidebar .dash-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
   .dash-sidebar.is-open {
     transform: translateX(0);
